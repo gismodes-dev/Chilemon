@@ -28,7 +28,7 @@ Branch: `fix/ui-audit` (stacked on `fix/docker-dev-env`) · Delivery: one work-u
 - `T4` — S4, inline, **done** — PTT widget docked as full-width bottom bar; body reserves dock height + 1rem; measured footer gap 15px desktop / 16px mobile, filter + Refrescar now visible; dock test RED on old CSS → GREEN
 - `T5` — S5, inline, **done** — Bootstrap 5.3.0 + Icons 1.10.0 self-hosted in public/assets/lib (byte-identical: SRI hashes match the previous CDN integrity attrs; `vendor/` is gitignored, hence `lib/`); filemtime cache keys; Leaflet lazy-loaded on map open with offline message. Browser: 0 external requests on load, icon font loaded, Leaflet undefined until map open, then 4 tiles. Risk: none (same versions, hash-verified)
 - `T6` — S6, inline, **done** — bounce easing → expo ease-out; reduced-motion block stops scaling pulses (state kept by color, static PTT glow), modal without scale, admin stat-card hover; row tints kept as feedback. Browser (emulated media): TX badge animation activityPulse → none, bg stays rgb(220,53,69); motion test RED 4 → GREEN. Found: RX badge white on #28a745 3.1:1 → T8
-- `T7` — S7, inline, pending
+- `T7` — S7, inline, **done** — side stripes removed (section accent moved to heading icon; row stripes redundant with Enlace badge), system-info readouts flattened (4 inner cards → .system-stat), spectrum labels #5d7180 → #8b9aa5 (3.7 → 6.6:1, surfaced once text reached 11px). Detector: 0 side-tab, 0 nested-cards; spectrum grid stripes kept (measuring canvas). Distill test RED 2 → GREEN
 - `T8` — S8, inline, pending
 
 Route evidence: no Writer trigger (units touch the same `dashboard.css`, so they are not disjoint; each is small).

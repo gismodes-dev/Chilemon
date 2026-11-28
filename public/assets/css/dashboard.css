@@ -226,7 +226,7 @@
             border-radius: 8px;
             padding: 15px;
             margin-bottom: 20px;
-            border-left: 4px solid var(--asl-green);
+            border: 1px solid var(--bs-border-color-translucent);
         }
 
          /* Accesos Rapidos */
@@ -235,7 +235,7 @@
             border-radius: 8px;
             padding: 15px;
             margin-bottom: 20px;
-            border-left: 4px solid var(--asl-skyblue);
+            border: 1px solid var(--bs-border-color-translucent);
         }
 
         .btn-outline-custom {
@@ -778,13 +778,7 @@ body.has-relative-header {
     animation: chilemonRowFlash 2.2s ease-out 1;
 }
 
-.supermon-table tr.node-row-direct td:first-child {
-    border-left: 3px solid rgba(40, 167, 69, 0.85);
-}
 
-.supermon-table tr.node-row-visible td:first-child {
-    border-left: 3px solid rgba(13, 202, 240, 0.85);
-}
 
 .supermon-table tr.node-row-active td {
     transition: background-color 0.25s ease;
@@ -1174,7 +1168,7 @@ body.has-relative-header {
     justify-content: space-between;
     padding: 2px 10px 5px;
     font-size: 11px;
-    color: #5d7180;
+    color: #8b9aa5;
 }
 
 .audio-visualizer-legend {
@@ -1445,3 +1439,10 @@ body:has(#ptt-widget) { padding-bottom: calc(var(--cm-ptt-dock-height) + 1rem); 
         transition: none;
     }
 }
+
+/* Section accents live on the heading icon instead of a side stripe. */
+.control-panel h2 .bi { color: var(--asl-green); }
+.acceso-rapido h2 .bi { color: var(--asl-skyblue); }
+
+/* System info: the four readouts sit directly in their section card. */
+.system-stat .card-body { padding: 0.5rem 0.25rem; }

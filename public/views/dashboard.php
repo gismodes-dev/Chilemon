@@ -586,7 +586,7 @@ $systemInfo = $systemInfo ?? [
                 <div class="card-body">
                     <div class="row" id="system-info">
                         <div class="col-md-3 mb-3">
-                            <div class="card h-100 system-card">
+                            <div class="h-100 system-stat">
                                 <div class="card-body">
                                     <h3 class="h6 card-title"><i class="bi bi-globe"></i> Red</h3>
 
@@ -625,7 +625,7 @@ $systemInfo = $systemInfo ?? [
                         </div>
 
                         <div class="col-md-3 mb-3">
-                            <div class="card h-100 system-card">
+                            <div class="h-100 system-stat">
                                 <div class="card-body text-center">
                                     <h3 class="h6 card-title"><i class="bi bi-thermometer-half"></i> Temperatura CPU</h3>
                                     <div class="temp-display mb-2 <?= ((float)$systemInfo['cpu_temp_c'] < 50) ? 'temp-low' : (((float)$systemInfo['cpu_temp_c'] < 70) ? 'temp-medium' : 'temp-high') ?>">
@@ -649,7 +649,7 @@ $systemInfo = $systemInfo ?? [
                         </div>
 
                         <div class="col-md-3 mb-3">
-                            <div class="card h-100 system-card">
+                            <div class="h-100 system-stat">
                                 <div class="card-body">
                                     <h3 class="h6 card-title"><i class="bi bi-speedometer2"></i> Sistema</h3>
                                     <p class="mb-2">
@@ -672,7 +672,7 @@ $systemInfo = $systemInfo ?? [
                         </div>
 
                         <div class="col-md-3 mb-3">
-                            <div class="card h-100 system-card">
+                            <div class="h-100 system-stat">
                                 <div class="card-body">
                                     <h3 class="h6 card-title"><i class="bi bi-cpu"></i> Hardware RPi</h3>
                                     <p class="mb-2">
