@@ -1102,6 +1102,31 @@ $systemInfo = $systemInfo ?? [
     var regMarker = null;
     var regMapInitialized = false;
 
+    // Leaflet is only used by this map (whose tiles need internet anyway),
+    // so it loads on the first open instead of on every dashboard visit.
+    var leafletReady = null;
+    function loadLeaflet() {
+        if (window.L) return Promise.resolve();
+        if (leafletReady) return leafletReady;
+        leafletReady = new Promise(function (resolve, reject) {
+            var css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+            css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+            css.crossOrigin = 'anonymous';
+            document.head.appendChild(css);
+
+            var js = document.createElement('script');
+            js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+            js.crossOrigin = 'anonymous';
+            js.onload = resolve;
+            js.onerror = function () { leafletReady = null; reject(new Error('leaflet')); };
+            document.head.appendChild(js);
+        });
+        return leafletReady;
+    }
+
     function initRegMap() {
         if (regMapInitialized) return;
         var mapEl = document.getElementById('regMap');
@@ -1220,7 +1245,12 @@ $systemInfo = $systemInfo ?? [
 
     // Init map when modal is fully shown
     modalEl.addEventListener('shown.bs.modal', function () {
-        initRegMap();
+        loadLeaflet().then(initRegMap).catch(function () {
+            var mapEl = document.getElementById('regMap');
+            if (mapEl && !regMapInitialized) {
+                mapEl.textContent = 'Mapa no disponible sin conexión a internet. Puedes ingresar latitud y longitud manualmente.';
+            }
+        });
     });
 
     // Update marker when user types coordinates

@@ -26,7 +26,7 @@ Branch: `fix/ui-audit` (stacked on `fix/docker-dev-env`) · Delivery: one work-u
 - `T2` — S2, inline, **done** — emphasis tokens for outline buttons/text-info, dark badge text, header tints, btn-connect, temp, admin header, login tagline halo, PTT label; detector: 0 contrast failures in light/dark/mobile/admin/login (advisories ≥4.3:1 remain); tests 5 RED on old CSS → GREEN
 - `T3` — S3, inline, **done** — table badges/buttons 0.72–0.75rem, PTT 11–12px, spectrum 11px; detector: 0 undersized/tiny text desktop+mobile; floor test RED on old CSS → GREEN
 - `T4` — S4, inline, **done** — PTT widget docked as full-width bottom bar; body reserves dock height + 1rem; measured footer gap 15px desktop / 16px mobile, filter + Refrescar now visible; dock test RED on old CSS → GREEN
-- `T5` — S5, inline, pending
+- `T5` — S5, inline, **done** — Bootstrap 5.3.0 + Icons 1.10.0 self-hosted in public/assets/lib (byte-identical: SRI hashes match the previous CDN integrity attrs; `vendor/` is gitignored, hence `lib/`); filemtime cache keys; Leaflet lazy-loaded on map open with offline message. Browser: 0 external requests on load, icon font loaded, Leaflet undefined until map open, then 4 tiles. Risk: none (same versions, hash-verified)
 - `T6` — S6, inline, pending
 - `T7` — S7, inline, pending
 - `T8` — S8, inline, pending
