@@ -1,9 +1,10 @@
 """
-The one-click updater must follow the branch checked out on the Pi.
+The one-click updater always targets ``origin/main``.
 
-After the live install switched from ``main`` to ``develop``, the wrapper kept
-comparing HEAD with ``origin/main``. Every check reported a false update and an
-empty summary. These tests pin the wrapper to the checkout's upstream instead.
+``main`` is the only installable branch. Resolving the remote through the
+checkout's ``@{upstream}`` let a Pi running ``develop`` advance silently: the
+badge had no release to announce and the update happened without a modal.
+These tests pin compare and pull to the release branch explicitly.
 
 Run with: python -m pytest tests/install/update_wrapper_branch_test.py -v
 """
@@ -23,16 +24,16 @@ def _verb(name: str) -> str:
     return WRAPPER[start:end]
 
 
-def test_git_compare_uses_the_checked_out_upstream() -> None:
+def test_git_compare_always_uses_origin_main() -> None:
     compare = _verb("git-compare")
 
-    assert "@{upstream}" in compare
-    assert "origin/main" not in compare
-    assert "HEAD.." in compare
+    assert "origin/main" in compare
+    assert "@{upstream}" not in compare
+    assert "HEAD..origin/main" in compare
 
 
-def test_git_pull_follows_the_checked_out_upstream() -> None:
+def test_git_pull_always_uses_origin_main() -> None:
     pull = _verb("git-pull")
 
-    assert "git pull 2>&1" in pull
-    assert "git pull origin main" not in pull
+    assert "git pull origin main 2>&1" in pull
+    assert "git pull 2>&1" not in pull
