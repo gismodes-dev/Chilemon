@@ -42,9 +42,10 @@ def emphasis_tokens(selector_regex: str) -> dict[str, str]:
 def test_dark_surfaces_get_light_emphasis_tints() -> None:
     tokens = emphasis_tokens(r"\.supermon-header,\s*\.ptt-widget,\s*\.card-header\.bg-dark,\s*\.modal-content")
     assert set(tokens) == {"primary", "secondary", "success", "info", "warning", "danger"}
-    # Darkest navy of the header and of the classic modal surface.
+    header_navy = re.search(r"--cm-header-deep:\s*(#[0-9a-fA-F]{6})", CSS).group(1)
+    # Header navy token, and the classic modal surface (rgba(4, 18, 85, .88) over the backdrop, measured #05124e).
     for name, color in tokens.items():
-        for surface in ("#00155a", "#05124e"):
+        for surface in (header_navy, "#05124e"):
             assert ratio(color, surface) >= 4.5, (name, color, surface)
 
 
@@ -56,8 +57,9 @@ def test_obsidian_light_modal_keeps_dark_tints() -> None:
 
 
 def test_connect_button_text_is_readable() -> None:
-    assert ".btn-connect { background: #1e7e34; }" in CSS
-    assert ratio("#ffffff", "#1e7e34") >= 4.5
+    connect_bg = re.findall(r"\.btn-connect \{ background: (#[0-9a-fA-F]{6}); \}", CSS)
+    assert connect_bg, "the readable connect background override is missing"
+    assert ratio("#ffffff", connect_bg[-1]) >= 4.5
 
 
 def test_system_info_header_uses_text_bg_helper() -> None:
