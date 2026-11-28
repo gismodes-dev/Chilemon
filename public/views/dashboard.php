@@ -344,7 +344,7 @@ $systemInfo = $systemInfo ?? [
                     <?= (int)($estadisticas['total_nodos'] ?? count($nodos)) ?>
                 </span>
             </h2>
-            <div class="input-group" style="max-width: 250px;">
+            <div class="input-group node-filter-group">
                 <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
                 <input type="text" id="node-search-filter" class="form-control border-start-0 ps-0" placeholder=" Filtrar nodos...">
             </div>
@@ -523,9 +523,9 @@ $systemInfo = $systemInfo ?? [
                 <table class="table table-sm mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th style="width: 180px;">Fecha</th>
-                            <th style="width: 100px;">Nodo</th>
-                            <th style="width: 140px;">Evento</th>
+                            <th class="th-w-180">Fecha</th>
+                            <th class="th-w-100">Nodo</th>
+                            <th class="th-w-140">Evento</th>
                             <th>Detalle</th>
                         </tr>
                     </thead>
@@ -636,7 +636,7 @@ $systemInfo = $systemInfo ?? [
                                             <?= htmlspecialchars((string)$systemInfo['cpu_temp_f'], ENT_QUOTES, 'UTF-8') ?>°F
                                         </span>
                                     </p>
-                                    <div class="progress mt-2" style="height: 6px;">
+                                    <div class="progress mt-2 progress-thin">
                                         <?php
                                         $tempC = (float)($systemInfo['cpu_temp_c'] ?? 0);
                                         $tempPercent = min(max($tempC, 0), 100);
@@ -700,7 +700,7 @@ $systemInfo = $systemInfo ?? [
                                             / <?= htmlspecialchars((string)($systemInfo['mem_total'] ?? '—'), ENT_QUOTES, 'UTF-8') ?>
                                         </strong>
                                     </p>
-                                    <div class="progress mb-3" style="height: 6px;">
+                                    <div class="progress mb-3 progress-thin">
                                         <div class="progress-bar <?= $memColor ?>" style="width: <?= min(100, max(0, $memPercent)) ?>%"></div>
                                     </div>
                                     <div class="collapse" id="advanced-system-info">
@@ -870,7 +870,7 @@ $systemInfo = $systemInfo ?? [
                         </table>
                     </div>
 
-                    <div id="fav-pagination" class="d-flex justify-content-between align-items-center mt-2" style="display:none !important;">
+                    <div id="fav-pagination" class="d-flex justify-content-between align-items-center mt-2 is-hidden">
                         <small class="text-muted" id="fav-page-info"></small>
                         <div class="btn-group btn-group-sm">
                             <button class="btn btn-outline-secondary" id="fav-page-prev" disabled>
@@ -1012,7 +1012,7 @@ $systemInfo = $systemInfo ?? [
                                 <label class="form-label">Dirección exacta</label>
                                 <div class="input-group">
                                     <input type="text" class="form-control" id="regAddress" placeholder="Ej: Av. Principal 123" autocomplete="off">
-                                    <span class="input-group-text" id="regAddrSpinner" style="display:none;">
+                                    <span class="input-group-text is-hidden" id="regAddrSpinner">
                                         <span class="spinner-border spinner-border-sm"></span>
                                     </span>
                                 </div>
@@ -1037,7 +1037,7 @@ $systemInfo = $systemInfo ?? [
                         <!-- Right column: map -->
                         <div class="col-md-6">
                             <label class="form-label">Ubicación <span class="text-muted small">(arrastrá el marcador para ajustar)</span></label>
-                            <div id="regMap" style="height:350px;border-radius:0.375rem;border:1px solid #dee2e6;z-index:1;"></div>
+                            <div id="regMap" class="reg-map"></div>
                         </div>
                     </div>
 
@@ -1204,14 +1204,14 @@ $systemInfo = $systemInfo ?? [
             return;
         }
 
-        regAddrSpin.style.display = 'inline-flex';
+        regAddrSpin.classList.remove('is-hidden');
         regAddrStatus.innerHTML = '<span class="text-muted">Buscando dirección…</span>';
 
         fetch('https://nominatim.openstreetmap.org/search?format=json&q='
             + encodeURIComponent(q) + '&limit=1&countrycodes=cl')
         .then(function (r) { return r.json(); })
         .then(function (data) {
-            regAddrSpin.style.display = 'none';
+            regAddrSpin.classList.add('is-hidden');
             if (data && data.length > 0) {
                 var lat = parseFloat(data[0].lat);
                 var lng = parseFloat(data[0].lon);
@@ -1227,7 +1227,7 @@ $systemInfo = $systemInfo ?? [
             }
         })
         .catch(function () {
-            regAddrSpin.style.display = 'none';
+            regAddrSpin.classList.add('is-hidden');
             regAddrStatus.innerHTML = '<span class="text-danger">✗ Error al buscar dirección</span>';
         });
     }
@@ -1375,7 +1375,7 @@ function downloadCompanionUninstaller() {
                     <table class="table table-sm align-middle mb-0">
                         <thead>
                             <tr>
-                                <th style="width: 120px;">Nodo</th>
+                                <th class="th-w-120">Nodo</th>
                                 <th>Relación</th>
                             </tr>
                         </thead>

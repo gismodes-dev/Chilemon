@@ -207,20 +207,31 @@ try {
   <link rel="stylesheet" href="<?= rtrim(BASE_URL, '/') ?>/assets/lib/bootstrap-icons/bootstrap-icons.min.css" integrity="sha384-mddk2pOtleiE3UNWQfF4qF2ldD2xQcEU6s4wFcyQw2LV6G2GsePwJUVa3XtVnjXK">
 
   <style>
-    :root { --cm-blue: #0039A6; --cm-red: #D52B1E; }
-    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f8f9fa; }
-    .admin-header { background: linear-gradient(135deg, var(--cm-blue) 0%, #0052cc 100%); color: white; padding: 1.25rem 0; border-bottom: 4px solid var(--cm-red); }
+    :root {
+      --cm-blue: #0039A6;
+      --cm-red: #D52B1E;
+      --cm-blue-light: #0052cc;
+      --cm-header-success: #c4f8d8;
+      --cm-header-warning: #ffd76a;
+      --cm-focus-ring: #0a58ca;
+      --cm-favorites: #e83e8c;
+    }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bs-tertiary-bg); }
+    .admin-header { background: linear-gradient(135deg, var(--cm-blue) 0%, var(--cm-blue-light) 100%); color: white; padding: 1.25rem 0; border-bottom: 4px solid var(--cm-red); }
     .stat-card { border-radius: 10px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
     .stat-card:hover { transform: translateY(-3px); }
     @media (prefers-reduced-motion: reduce) { .stat-card, .stat-card:hover { transition: none; transform: none; } }
     .node-id { font-family: 'Courier New', monospace; color: var(--cm-blue); font-weight: bold; }
     /* Contrast (WCAG 1.4.3): status text on the blue header, cyan text on white. */
-    .admin-header .text-success { color: #c4f8d8 !important; }
-    .admin-header .text-warning { color: #ffd76a !important; }
+    .admin-header .text-success { color: var(--cm-header-success) !important; }
+    .admin-header .text-warning { color: var(--cm-header-warning) !important; }
     .text-info { color: var(--bs-info-text-emphasis) !important; }
     /* Keyboard focus (WCAG 2.4.7): same ring as the dashboard; light on the blue header. */
-    :root :focus-visible { outline: 3px solid #0a58ca; outline-offset: 2px; }
-    .admin-header :focus-visible { outline-color: #ffffff; }
+    :root :focus-visible { outline: 3px solid var(--cm-focus-ring); outline-offset: 2px; }
+    .admin-header :focus-visible { outline-color: var(--bs-white); }
+    /* Former inline styles. */
+    .admin-flag { width: 40px; height: 27px; border-radius: 3px; background: linear-gradient(to bottom, var(--cm-blue) 33%, var(--bs-white) 33%, var(--bs-white) 66%, var(--cm-red) 66%); }
+    .text-favorites { color: var(--cm-favorites); }
   </style>
 </head>
 <body>
@@ -231,7 +242,7 @@ try {
       <div class="col-md-8">
         <div class="d-flex align-items-center">
           <div class="me-3">
-            <div style="width: 40px; height: 27px; background: linear-gradient(to bottom, #0039A6 33%, #FFFFFF 33%, #FFFFFF 66%, #D52B1E 66%); border-radius: 3px;"></div>
+            <div class="admin-flag"></div>
           </div>
           <div>
             <h1 class="h4 mb-1"><strong>ChileMon</strong> <small class="opacity-75">Admin Panel</small></h1>
@@ -292,7 +303,7 @@ try {
     <div class="col-md-3 mb-3">
       <div class="card stat-card">
         <div class="card-body text-center">
-          <p class="h2 mb-0" style="color: #e83e8c;"><?= $stats['total_favoritos'] ?></p>
+          <p class="h2 mb-0 text-favorites"><?= $stats['total_favoritos'] ?></p>
           <p class="text-muted mb-0"><i class="bi bi-star"></i> Favoritos</p>
         </div>
       </div>
@@ -327,41 +338,41 @@ try {
       <div class="row g-3">
         <div class="col-md-6">
           <div class="d-flex align-items-center mb-3">
-            <i class="bi bi-layers fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-layers fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">PHP Version</small><span class="fw-medium"><?= PHP_VERSION ?></span></div>
           </div>
           <div class="d-flex align-items-center mb-3">
-            <i class="bi bi-server fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-server fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">Servidor</small><span class="fw-medium"><?= htmlspecialchars($_SERVER['SERVER_SOFTWARE'] ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></span></div>
           </div>
           <div class="d-flex align-items-center mb-3">
-            <i class="bi bi-database fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-database fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">SQLite Version</small><span class="fw-medium"><?= htmlspecialchars($sysSqliteVersion ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></span></div>
           </div>
           <div class="d-flex align-items-center mb-3">
-            <i class="bi bi-pc-display fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-pc-display fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">Sistema Operativo</small><span class="fw-medium"><?= PHP_OS_FAMILY ?></span></div>
           </div>
           <div class="d-flex align-items-center">
-            <i class="bi bi-globe2 fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-globe2 fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">Hostname</small><span class="fw-medium"><?= htmlspecialchars(gethostname(), ENT_QUOTES, 'UTF-8') ?></span></div>
           </div>
         </div>
         <div class="col-md-6">
           <div class="d-flex align-items-center mb-3">
-            <i class="bi bi-folder fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-folder fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">Ruta DB</small><span class="fw-medium small"><?= htmlspecialchars($sysDbPath ?: 'N/A', ENT_QUOTES, 'UTF-8') ?></span></div>
           </div>
           <div class="d-flex align-items-center mb-3">
-            <i class="bi bi-file-earmark fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-file-earmark fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">Tamaño DB</small><span class="fw-medium"><?= htmlspecialchars($sysDbSize, ENT_QUOTES, 'UTF-8') ?></span></div>
           </div>
           <div class="d-flex align-items-center mb-3">
-            <i class="bi bi-hdd-stack fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-hdd-stack fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">Tamaño Data</small><span class="fw-medium"><?= htmlspecialchars($sysDataSize, ENT_QUOTES, 'UTF-8') ?></span></div>
           </div>
           <div class="d-flex align-items-center">
-            <i class="bi bi-clock fs-4 text-primary me-3" style="width: 24px;"></i>
+            <i class="bi bi-clock fs-4 text-primary me-3"></i>
             <div><small class="text-muted d-block">Hora Servidor</small><span class="fw-medium"><?= date('Y-m-d H:i:s') ?> <small class="text-muted"><?= htmlspecialchars(date_default_timezone_get(), ENT_QUOTES, 'UTF-8') ?></small></span></div>
           </div>
         </div>
@@ -481,7 +492,7 @@ try {
                 <td><?= htmlspecialchars((string) ($u['created_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                 <td>
                   <?php if ((int) ($u['id'] ?? 0) !== Auth::getUserId()): ?>
-                  <form method="post" style="display:inline">
+                  <form method="post" class="d-inline">
                     <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                     <input type="hidden" name="user_id" value="<?= (int) ($u['id'] ?? 0) ?>">
                     <input type="hidden" name="action" value="toggle-role">
@@ -489,7 +500,7 @@ try {
                       <?= $role === 'admin' ? 'Demote' : 'Promote' ?>
                     </button>
                   </form>
-                  <form method="post" style="display:inline" onsubmit="return confirm('¿Eliminar usuario «<?= htmlspecialchars((string) ($u['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?>»?')">
+                  <form method="post" class="d-inline" onsubmit="return confirm('¿Eliminar usuario «<?= htmlspecialchars((string) ($u['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?>»?')">
                     <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                     <input type="hidden" name="user_id" value="<?= (int) ($u['id'] ?? 0) ?>">
                     <input type="hidden" name="action" value="delete">
