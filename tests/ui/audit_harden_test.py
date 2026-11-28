@@ -26,9 +26,9 @@ def test_admin_queries_only_use_columns_from_the_schema() -> None:
     admin = read("public/admin.php")
     for table in ("nodes", "node_events"):
         columns = table_columns(schema, table)
-        for select in re.findall(rf"SELECT (.*?) FROM {table}\b", admin):
-            if "COUNT(" in select:
-                continue
+        selects = [s for s in re.findall(rf"SELECT ([^\"]*?) FROM {table}\b", admin) if "COUNT(" not in s]
+        assert selects, f"no column SELECT on {table} found in admin.php"
+        for select in selects:
             used = {c.strip() for c in select.split(",")}
             assert used <= columns, f"{table}: {used - columns} not in schema"
 

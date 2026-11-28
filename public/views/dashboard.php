@@ -1120,8 +1120,11 @@ $systemInfo = $systemInfo ?? [
             js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
             js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
             js.crossOrigin = 'anonymous';
-            js.onload = resolve;
-            js.onerror = function () { leafletReady = null; reject(new Error('leaflet')); };
+            var fail = function (reason) { leafletReady = null; reject(new Error(reason)); };
+            // A stalled request (no internet, blocked DNS) must still reach the fallback.
+            var timer = setTimeout(function () { fail('Leaflet load timed out'); }, 15000);
+            js.onload = function () { clearTimeout(timer); resolve(); };
+            js.onerror = function () { clearTimeout(timer); fail('Leaflet failed to load'); };
             document.head.appendChild(js);
         });
         return leafletReady;
@@ -1245,8 +1248,14 @@ $systemInfo = $systemInfo ?? [
 
     // Init map when modal is fully shown
     modalEl.addEventListener('shown.bs.modal', function () {
-        loadLeaflet().then(initRegMap).catch(function () {
-            var mapEl = document.getElementById('regMap');
+        var mapEl = document.getElementById('regMap');
+        // Only a failed Leaflet load shows the offline hint; errors inside
+        // initRegMap are not network problems and must surface normally.
+        loadLeaflet().then(function () {
+            if (mapEl && !regMapInitialized) mapEl.textContent = '';
+            initRegMap();
+        }, function (err) {
+            console.warn('[regMap]', err.message);
             if (mapEl && !regMapInitialized) {
                 mapEl.textContent = 'Mapa no disponible sin conexión a internet. Puedes ingresar latitud y longitud manualmente.';
             }
