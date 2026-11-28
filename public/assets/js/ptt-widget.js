@@ -46,6 +46,11 @@ class PTTWidget {
         this.volumeSamples = [];
         this.maxVolumeSamples = 10;
 
+        // Dashboard Audio sliders persist their values in localStorage. Load
+        // them here so a companion started later receives them on connect.
+        this.rxGain = this._readGain('chilemon_rx_gain');
+        this.txGain = this._readGain('chilemon_tx_gain');
+
         // DOM references
         this.widget = null;
         this.pttButton = null;
@@ -136,6 +141,10 @@ class PTTWidget {
                     // Host announcement is best effort; calls remain available.
                 }
             }
+
+            // Replay saved volume settings after every (re)connect: the
+            // companion may have been started after the page was loaded.
+            this._sendVolume();
 
             // Keep the button available so the user can force a reconnect
             // without waiting for the automatic backoff to fire.
@@ -332,6 +341,58 @@ class PTTWidget {
     sendDtmf(digit) {
         if (!this.connected) return;
         this._send({ type: 'dtmf', digit: String(digit) });
+    }
+
+    // ---------------------------------------------------------------
+    //  Volume — RX playback / TX microphone gain
+    // ---------------------------------------------------------------
+
+    _readGain(key) {
+        try {
+            const raw = localStorage.getItem(key);
+            const value = Number(raw);
+            if (raw === null || !Number.isFinite(value)) return 1.0;
+            return Math.min(2, Math.max(0, value));
+        } catch (e) {
+            return 1.0;
+        }
+    }
+
+    _sendVolume() {
+        if (!this.connected) return;
+        this._send({
+            type: 'volume',
+            rx: this.rxGain,
+            tx: this.txGain,
+        });
+    }
+
+    setRxGain(value) {
+        const gain = this._clampGain(value);
+        this.rxGain = gain;
+        this._persistGain('chilemon_rx_gain', gain);
+        this._sendVolume();
+    }
+
+    setTxGain(value) {
+        const gain = this._clampGain(value);
+        this.txGain = gain;
+        this._persistGain('chilemon_tx_gain', gain);
+        this._sendVolume();
+    }
+
+    _clampGain(value) {
+        const number = Number(value);
+        if (!Number.isFinite(number)) return 1.0;
+        return Math.min(2, Math.max(0, number));
+    }
+
+    _persistGain(key, gain) {
+        try {
+            localStorage.setItem(key, String(gain));
+        } catch (e) {
+            // Storage may be unavailable (private mode); WS still applies it.
+        }
     }
 
     // ---------------------------------------------------------------
