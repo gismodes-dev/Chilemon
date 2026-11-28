@@ -189,15 +189,42 @@ $systemInfo = $systemInfo ?? [
                 </div>
                 <!-- AllStarLink Dropdown Fin -->
 
-                    <button class="btn btn-outline-warning" onclick="window.open('https://gismodes37.github.io/Chilemon/', '_blank')">
-                        <i class="bi bi-globe"></i> Web Site Chilemon
-                    </button>
-                    <button class="btn btn-outline-warning" onclick="window.open('https://github.com/gismodes37/Chilemon', '_blank')">
-                        <i class="bi bi-github"></i> Repositorio Chilemon
-                    </button>
-                    <button class="btn btn-outline-warning" onclick="window.open('#', '_blank')">
-                        <i class="bi bi-github"></i> Manual / Usuario Chilemon
-                    </button>
+                    <!-- ChileMon Dropdown Inicio -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-warning dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                            <i class="bi bi-info-circle"></i> ChileMon
+                        </button>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item"
+                                href="https://gismodes37.github.io/Chilemon/"
+                                target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-globe"></i> Web Site Chilemon
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                href="https://github.com/gismodes37/Chilemon"
+                                target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-github"></i> Repositorio Chilemon
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                href="https://github.com/gismodes37/Chilemon/blob/main/README.md"
+                                target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-book"></i> Manual / Usuario Chilemon
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- ChileMon Dropdown Fin -->
                     <button class="btn btn-outline-primary" onclick="window.open('https://github.com/gismodes37/Chilemon/blob/main/docs/soporte.md', '_blank')">
                         <i class="bi bi-globe"></i> Soporte
                     </button>
