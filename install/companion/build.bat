@@ -47,6 +47,9 @@ REM --- Install companion dependencies ---
 echo [INFO] Installing companion dependencies...
 pip install sounddevice aiohttp numpy
 
+REM --- Optional Windows endpoint volume control (non-fatal) ---
+pip install pycaw
+
 REM --- Build with PyInstaller ---
 echo [INFO] Building companion app...
 set "COMPANION_DIR=%REPO_ROOT%companion"
@@ -64,6 +67,8 @@ python -m PyInstaller ^
     --hidden-import "aiohttp" ^
     --hidden-import "sounddevice" ^
     --hidden-import "numpy" ^
+    --hidden-import "pycaw.pycaw" ^
+    --hidden-import "comtypes" ^
     --collect-all "sounddevice" ^
     --distpath "%REPO_ROOT%dist" ^
     --workpath "%REPO_ROOT%build" ^

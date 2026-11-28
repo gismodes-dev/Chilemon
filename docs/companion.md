@@ -91,7 +91,7 @@ The `[radio-companion]` context is installed by the Pi installer itself and is i
 
 | Direction | Transport | Details |
 | --- | --- | --- |
-| Browser → Companion | WS `/ws` | `ptt` (`key`/`unkey`), `dtmf`, `call` (`node` or `action:hangup`), `status`, `host` (`hostname` used to reach the dashboard) |
+| Browser → Companion | WS `/ws` | `ptt` (`key`/`unkey`), `dtmf`, `call` (`node` or `action:hangup`), `status`, `host` (`hostname` used to reach the dashboard), `volume` (`rx`/`tx`, 0..2) |
 | Companion → browser | WS `/ws` | `status`, `audio_level` (`rms`, four spectrum bins), `error` |
 | Health probe | HTTP `GET /health` | `{"status":"ok","peers":N}` |
 
@@ -128,6 +128,14 @@ Sample rate is 8 kHz with 160-frame (20 ms) buffers. An empty or unmatched `inpu
 - an input/output callback stalls for more than three seconds.
 
 A 30-second cooldown prevents a restart loop when the device stays broken. This is what removed the need to hardcode a device name.
+
+### Volume control from the dashboard
+
+The **Audio** modal's RX/TX sliders now send a `volume` message over the local WebSocket. Values are gains from `0` to `2` (`100%` = `1.0`). `PTTWidget` stores them in `localStorage` and replays them on every connect, so a companion started after the page load still receives them.
+
+On Windows, the companion first sets the microphone and speaker endpoint levels through `pycaw` (`companion/windows_volume.py`). This matters because an OS-muted microphone produces all-zero samples that no software gain can amplify. Above 100%, the extra boost comes from guarded gain applied to the PCM samples before µ-law encoding (TX) and before filling the output buffer (RX). At exactly 100% both callbacks keep their original byte path — no allocation, no resampling.
+
+`pycaw` is an optional dependency installed by the dashboard's companion installer. If it is missing or no endpoint is available, the companion logs the fact and falls back to software gain for the full slider range. Volume never changes the 20 ms framing, device probing, jitter buffer, PTT gate or IAX2 session.
 
 ### Mic rest mode
 

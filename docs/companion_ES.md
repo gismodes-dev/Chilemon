@@ -91,7 +91,7 @@ El contexto `[radio-companion]` lo instala el propio instalador de la Pi y es id
 
 | Dirección | Transporte | Detalles |
 | --- | --- | --- |
-| Navegador → Companion | WS `/ws` | `ptt` (`key`/`unkey`), `dtmf`, `call` (`node` o `action:hangup`), `status`, `host` (`hostname` usado para llegar al panel) |
+| Navegador → Companion | WS `/ws` | `ptt` (`key`/`unkey`), `dtmf`, `call` (`node` o `action:hangup`), `status`, `host` (`hostname` usado para llegar al panel), `volume` (`rx`/`tx`, 0..2) |
 | Companion → navegador | WS `/ws` | `status`, `audio_level` (`rms`, cuatro bandas del espectro), `error` |
 | Prueba de salud | HTTP `GET /health` | `{"status":"ok","peers":N}` |
 
@@ -128,6 +128,14 @@ La frecuencia de muestreo es 8 kHz con bloques de 160 muestras (20 ms). Si `inpu
 - un callback de entrada o salida se detiene durante más de tres segundos.
 
 Un periodo de gracia de 30 segundos evita un bucle de reinicios cuando el dispositivo sigue fallando. Esto eliminó la necesidad de fijar un nombre de dispositivo.
+
+### Control de volumen desde el panel
+
+Los sliders RX/TX del modal **Audio** ahora envían un mensaje `volume` por el WebSocket local. Los valores son ganancias de `0` a `2` (`100%` = `1.0`). `PTTWidget` los guarda en `localStorage` y los reenvía en cada conexión, así que un companion iniciado después de cargar la página también los recibe.
+
+En Windows, el companion ajusta primero el nivel de los endpoints de micrófono y parlante mediante `pycaw` (`companion/windows_volume.py`). Esto importa porque un micrófono silenciado en el sistema entrega muestras todas en cero que ninguna ganancia por software puede amplificar. Por encima del 100%, el refuerzo extra se aplica sobre las muestras PCM antes de codificar a µ-law (TX) y antes de llenar el buffer de salida (RX). Exactamente en 100%, ambos callbacks conservan su ruta de bytes original: sin asignaciones ni remuestreo.
+
+`pycaw` es una dependencia opcional que instala el instalador del companion del panel. Si falta o no hay un endpoint disponible, el companion lo registra y usa solo ganancia por software para todo el rango del slider. El volumen no modifica los bloques de 20 ms, la detección de dispositivos, el jitter buffer, la compuerta PTT ni la sesión IAX2.
 
 ### Modo reposo del micrófono
 

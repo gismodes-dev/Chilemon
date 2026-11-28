@@ -33,6 +33,10 @@ if errorlevel 1 (
     exit /b 1
 )
 
+rem Optional: Windows endpoint volume control. Failure is non-fatal; the
+rem companion falls back to software gain on the captured samples.
+python -m pip install --user --disable-pip-version-check pycaw >nul 2>&1
+
 rem 3. Download the pinned companion source from GitHub.
 echo [ChileMon] Downloading companion source...
 if not exist "%APPDIR%" mkdir "%APPDIR%" >nul 2>&1
