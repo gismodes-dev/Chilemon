@@ -14,7 +14,7 @@ def test_every_layout_declares_the_favicon() -> None:
 
 
 def test_rx_badge_uses_the_readable_green() -> None:
-    assert ".badge-activity-rx { background-color: var(--asl-green-dark) !important; }" in CSS
+    assert ".badge-activity-rx { background-color: #1e7e34 !important; }" in CSS
 
 
 def test_light_theme_code_color_meets_contrast() -> None:

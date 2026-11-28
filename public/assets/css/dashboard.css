@@ -1370,11 +1370,11 @@ body.has-relative-header {
 .badge.bg-warning,
 .badge.bg-info { --bs-badge-color: #000; }
 
-:root { --asl-lime-text: #4d7a15; }
+:root { --asl-lime-text: #3f6b0f; }
 [data-bs-theme="dark"] { --asl-lime-text: var(--asl-lime); }
 .btn-outline-custom { color: var(--asl-lime-text); }
 
-.btn-connect { background: var(--asl-green-dark); }
+.btn-connect { background: #1e7e34; }  /* white text 5.1:1 in every skin */
 .btn-connect:hover { background: #1c7430; }
 
 .badge-activity-idle { color: var(--bs-secondary-text-emphasis) !important; }
@@ -1384,13 +1384,32 @@ body.has-relative-header {
 [data-bs-theme="dark"] { --cm-temp-medium-text: var(--asl-yellow); }
 .temp-display.temp-medium { color: var(--cm-temp-medium-text); }
 
-/* Header readouts and actions sit on the dark navy gradient in every theme,
-   so they keep the light tints instead of the light-theme emphasis tokens. */
+/* Dark surfaces (navy header, PTT dock, dark card headers, and the modals of
+   every skin except obsidian light) take Bootstrap's dark-theme emphasis
+   tints, so outline buttons and .text-info stay readable on them. */
+.supermon-header,
+.ptt-widget,
+.card-header.bg-dark,
+.modal-content {
+    --bs-primary-text-emphasis: #6ea8fe;
+    --bs-secondary-text-emphasis: #a7acb1;
+    --bs-success-text-emphasis: #75b798;
+    --bs-info-text-emphasis: #6edff6;
+    --bs-warning-text-emphasis: #ffda6a;
+    --bs-danger-text-emphasis: #ea868f;
+}
+
+/* Obsidian light is the one skin with a light modal surface. */
+[data-skin="obsidian"][data-bs-theme="light"] .modal-content {
+    --bs-primary-text-emphasis: #052c65;
+    --bs-secondary-text-emphasis: #2b2f32;
+    --bs-success-text-emphasis: #0a3622;
+    --bs-info-text-emphasis: #055160;
+    --bs-warning-text-emphasis: #664d03;
+    --bs-danger-text-emphasis: #58151c;
+}
+
 .quick-info-item .temp-low { color: #6ee7a0; }
-.supermon-header .btn-outline-info { --bs-btn-color: #6edff6; }
-.supermon-header .btn-outline-warning { --bs-btn-color: #ffda6a; }
-.supermon-header .btn-outline-danger { --bs-btn-color: #ea868f; }
-.supermon-header .btn-outline-primary { --bs-btn-color: #6ea8fe; }
 
 /* PTT dock: a persistent control bar on the bottom edge. As a floating card
    it covered right-aligned content (node filter, table actions, "Conectar"
@@ -1456,8 +1475,16 @@ body:has(#ptt-widget) { padding-bottom: calc(var(--cm-ptt-dock-height) + 1rem); 
 
 /* Polish: readable RX badge (white on #28a745 was 3.1:1), code color that
    clears 4.5:1 on light surfaces, and selection in the brand blue. */
-.badge-activity-rx { background-color: var(--asl-green-dark) !important; }
+.badge-activity-rx { background-color: #1e7e34 !important; }  /* white text 5.1:1 in every skin */
 [data-bs-theme="light"] { --bs-code-color: #c2185b; }
 
 ::selection { background-color: rgba(0, 57, 166, 0.28); }
 [data-bs-theme="dark"] ::selection { background-color: rgba(138, 180, 255, 0.35); }
+
+/* Recent-activity badge: theme-aware blue (#0d6efd on its tint was 3.5:1). */
+.badge-activity-recent { color: var(--bs-primary-text-emphasis) !important; }
+
+/* Headings on colored or dark surfaces follow that surface's text color, not
+   a skin's --bs-heading-color (obsidian forced dark text on the navy header and
+   the dark nodes header, and near-white text on cyan). */
+:is([class*="text-bg-"], .card-header.bg-dark, .supermon-header) :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) { color: inherit; }

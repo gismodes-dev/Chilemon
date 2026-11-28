@@ -32,15 +32,32 @@ def test_outline_buttons_use_theme_emphasis_tokens() -> None:
         assert f".btn-outline-{variant} {{ --bs-btn-color: var(--bs-{variant}-text-emphasis); }}" in CSS
 
 
-def test_header_buttons_keep_light_tints_on_the_navy_header() -> None:
-    for variant, tint in (("info", "#6edff6"), ("warning", "#ffda6a")):
-        assert f".supermon-header .btn-outline-{variant} {{ --bs-btn-color: {tint}; }}" in CSS
-        assert ratio(tint, "#00155a") >= 4.5
+def emphasis_tokens(selector_regex: str) -> dict[str, str]:
+    """Reads the --bs-*-text-emphasis values declared for a selector block."""
+    block = re.search(selector_regex + r"\s*\{([^}]*)\}", CSS, re.S)
+    assert block, selector_regex
+    return dict(re.findall(r"--bs-(\w+)-text-emphasis:\s*(#[0-9a-fA-F]{6})", block.group(1)))
+
+
+def test_dark_surfaces_get_light_emphasis_tints() -> None:
+    tokens = emphasis_tokens(r"\.supermon-header,\s*\.ptt-widget,\s*\.card-header\.bg-dark,\s*\.modal-content")
+    assert set(tokens) == {"primary", "secondary", "success", "info", "warning", "danger"}
+    # Darkest navy of the header and of the classic modal surface.
+    for name, color in tokens.items():
+        for surface in ("#00155a", "#05124e"):
+            assert ratio(color, surface) >= 4.5, (name, color, surface)
+
+
+def test_obsidian_light_modal_keeps_dark_tints() -> None:
+    tokens = emphasis_tokens(r'\[data-skin="obsidian"\]\[data-bs-theme="light"\] \.modal-content')
+    assert len(tokens) == 6
+    for name, color in tokens.items():
+        assert ratio(color, "#f4f7fb") >= 4.5, (name, color)
 
 
 def test_connect_button_text_is_readable() -> None:
-    assert ".btn-connect { background: var(--asl-green-dark); }" in CSS
-    assert ratio("#ffffff", "#218838") >= 4.5
+    assert ".btn-connect { background: #1e7e34; }" in CSS
+    assert ratio("#ffffff", "#1e7e34") >= 4.5
 
 
 def test_system_info_header_uses_text_bg_helper() -> None:
