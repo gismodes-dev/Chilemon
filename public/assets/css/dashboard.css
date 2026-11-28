@@ -1390,3 +1390,32 @@ body.has-relative-header {
 .supermon-header .btn-outline-warning { --bs-btn-color: #ffda6a; }
 .supermon-header .btn-outline-danger { --bs-btn-color: #ea868f; }
 .supermon-header .btn-outline-primary { --bs-btn-color: #6ea8fe; }
+
+/* PTT dock: a persistent control bar on the bottom edge. As a floating card
+   it covered right-aligned content (node filter, table actions, "Conectar"
+   on mobile); the page reserves the bar's height so nothing sits beneath it. */
+:root { --cm-ptt-dock-height: 72px; }
+body:has(#ptt-widget) { padding-bottom: calc(var(--cm-ptt-dock-height) + 1rem); }
+
+.ptt-widget {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: var(--cm-ptt-dock-height);
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ptt-widget .ptt-header { width: auto; margin-bottom: 0; }
+.ptt-widget .ptt-volume-bar { width: 120px; }
+.ptt-widget .ptt-connect-btn { width: auto; margin-bottom: 0; }
+
+@media (max-width: 576px) {
+    .ptt-widget { bottom: 0; right: 0; gap: 8px; padding: 8px 10px; }
+    .ptt-widget .ptt-volume-bar { width: 56px; }
+}

@@ -25,7 +25,7 @@ Branch: `fix/ui-audit` (stacked on `fix/docker-dev-env`) · Delivery: one work-u
 - `T1` — S1, inline, **done** — admin schema columns, focus ring, login labels, heading levels, user count; RED 7 → GREEN; full suite = baseline (19 pre-existing failures)
 - `T2` — S2, inline, **done** — emphasis tokens for outline buttons/text-info, dark badge text, header tints, btn-connect, temp, admin header, login tagline halo, PTT label; detector: 0 contrast failures in light/dark/mobile/admin/login (advisories ≥4.3:1 remain); tests 5 RED on old CSS → GREEN
 - `T3` — S3, inline, **done** — table badges/buttons 0.72–0.75rem, PTT 11–12px, spectrum 11px; detector: 0 undersized/tiny text desktop+mobile; floor test RED on old CSS → GREEN
-- `T4` — S4, inline, pending
+- `T4` — S4, inline, **done** — PTT widget docked as full-width bottom bar; body reserves dock height + 1rem; measured footer gap 15px desktop / 16px mobile, filter + Refrescar now visible; dock test RED on old CSS → GREEN
 - `T5` — S5, inline, pending
 - `T6` — S6, inline, pending
 - `T7` — S7, inline, pending
