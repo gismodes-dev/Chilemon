@@ -211,6 +211,7 @@ try {
     .admin-header { background: linear-gradient(135deg, var(--cm-blue) 0%, #0052cc 100%); color: white; padding: 1.25rem 0; border-bottom: 4px solid var(--cm-red); }
     .stat-card { border-radius: 10px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
     .stat-card:hover { transform: translateY(-3px); }
+    @media (prefers-reduced-motion: reduce) { .stat-card, .stat-card:hover { transition: none; transform: none; } }
     .node-id { font-family: 'Courier New', monospace; color: var(--cm-blue); font-weight: bold; }
     /* Contrast (WCAG 1.4.3): status text on the blue header, cyan text on white. */
     .admin-header .text-success { color: #c4f8d8 !important; }
