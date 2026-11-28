@@ -202,6 +202,7 @@ try {
   <title>ChileMon Admin v<?= APP_VERSION ?></title>
 
   <!-- Bootstrap 5 + Icons (SRI protected) -->
+  <link rel="icon" href="<?= rtrim(BASE_URL, '/') ?>/assets/favicon/favicon.ico">
   <link href="<?= rtrim(BASE_URL, '/') ?>/assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM">
   <link rel="stylesheet" href="<?= rtrim(BASE_URL, '/') ?>/assets/lib/bootstrap-icons/bootstrap-icons.min.css" integrity="sha384-mddk2pOtleiE3UNWQfF4qF2ldD2xQcEU6s4wFcyQw2LV6G2GsePwJUVa3XtVnjXK">
 
@@ -217,6 +218,9 @@ try {
     .admin-header .text-success { color: #c4f8d8 !important; }
     .admin-header .text-warning { color: #ffd76a !important; }
     .text-info { color: var(--bs-info-text-emphasis) !important; }
+    /* Keyboard focus (WCAG 2.4.7): same ring as the dashboard; light on the blue header. */
+    :root :focus-visible { outline: 3px solid #0a58ca; outline-offset: 2px; }
+    .admin-header :focus-visible { outline-color: #ffffff; }
   </style>
 </head>
 <body>

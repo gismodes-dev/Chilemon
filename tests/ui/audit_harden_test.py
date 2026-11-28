@@ -49,7 +49,7 @@ def test_login_labels_are_bound_to_their_inputs() -> None:
 
 def test_keyboard_focus_is_visible() -> None:
     css = read("public/assets/css/dashboard.css")
-    assert re.search(r":focus-visible\s*\{[^}]*outline:\s*\d", css)
+    assert re.search(r":root :focus-visible\s*\{[^}]*outline:\s*\d", css)
 
 
 def test_dashboard_sections_do_not_skip_heading_levels() -> None:
@@ -70,3 +70,8 @@ def test_dashboard_user_count_is_not_hardcoded() -> None:
     controller = read("app/Controllers/DashboardController.php")
     assert "$estadisticas['total_usuarios'] = 0;" not in controller
     assert "SELECT COUNT(*) FROM users" in controller
+
+
+def test_login_and_admin_show_keyboard_focus() -> None:
+    for page in ("app/Views/auth/login.view.php", "public/admin.php"):
+        assert re.search(r":root :focus-visible\s*\{[^}]*outline:\s*3px solid", read(page)), page

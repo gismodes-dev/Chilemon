@@ -18,6 +18,7 @@ $serverLabelEsc = htmlspecialchars($serverLabel, ENT_QUOTES, 'UTF-8');
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ChileMon - System Manager</title>
+  <link rel="icon" href="<?= rtrim(BASE_PATH, '/') ?>/assets/favicon/favicon.ico">
   <link href="<?= rtrim(BASE_PATH, '/') ?>/assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM">
 
   <style>
@@ -98,6 +99,8 @@ $serverLabelEsc = htmlspecialchars($serverLabel, ENT_QUOTES, 'UTF-8');
 
     .brand{ font-weight:800; letter-spacing:.3px; }
     .muted{ opacity:.8; }
+    /* Keyboard focus (WCAG 2.4.7): light ring on the navy login surface. */
+    :root :focus-visible{ outline: 3px solid #ffffff; outline-offset: 2px; }
 
     .logoMark{
       width:56px;height:56px;

@@ -18,6 +18,7 @@ $darkMode = ($mode === 'dark');
   <title><?= APP_NAME ?> v<?= APP_VERSION ?> - Supermon Style</title>
 
   <!-- Bootstrap 5 + Icons, served locally so an offline node keeps its UI (SRI protected) -->
+  <link rel="icon" href="<?= rtrim(BASE_URL, '/') ?>/assets/favicon/favicon.ico">
   <link href="<?= rtrim(BASE_URL, '/') ?>/assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM">
   <link rel="stylesheet" href="<?= rtrim(BASE_URL, '/') ?>/assets/lib/bootstrap-icons/bootstrap-icons.min.css" integrity="sha384-mddk2pOtleiE3UNWQfF4qF2ldD2xQcEU6s4wFcyQw2LV6G2GsePwJUVa3XtVnjXK">
 

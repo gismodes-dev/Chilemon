@@ -1344,9 +1344,16 @@ body.has-relative-header {
     --cm-focus-ring: #8ab4ff;
 }
 
-:focus-visible {
+/* :root raises specificity to match Bootstrap's `.btn:focus-visible { outline: 0 }`;
+   this file loads later, so the ring wins on buttons too. */
+:root :focus-visible {
     outline: 3px solid var(--cm-focus-ring);
     outline-offset: 2px;
+}
+
+/* The header is navy in every theme: a light ring stays visible there. */
+.supermon-header {
+    --cm-focus-ring: #ffffff;
 }
 
 /* Contrast (WCAG 1.4.3): semantic colors used as text take Bootstrap's
@@ -1446,3 +1453,11 @@ body:has(#ptt-widget) { padding-bottom: calc(var(--cm-ptt-dock-height) + 1rem); 
 
 /* System info: the four readouts sit directly in their section card. */
 .system-stat .card-body { padding: 0.5rem 0.25rem; }
+
+/* Polish: readable RX badge (white on #28a745 was 3.1:1), code color that
+   clears 4.5:1 on light surfaces, and selection in the brand blue. */
+.badge-activity-rx { background-color: var(--asl-green-dark) !important; }
+[data-bs-theme="light"] { --bs-code-color: #c2185b; }
+
+::selection { background-color: rgba(0, 57, 166, 0.28); }
+[data-bs-theme="dark"] ::selection { background-color: rgba(138, 180, 255, 0.35); }
