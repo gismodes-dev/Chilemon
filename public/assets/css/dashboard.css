@@ -1384,9 +1384,6 @@ body:has(#ptt-widget) { padding-bottom: calc(var(--cm-ptt-dock-height) + 1rem); 
 .badge.bg-warning,
 .badge.bg-info { --bs-badge-color: #000; }
 
-:root { --asl-lime-text: #3f6b0f; }
-[data-bs-theme="dark"] { --asl-lime-text: var(--asl-lime); }
-.btn-outline-custom { color: var(--asl-lime-text); }
 
 .btn-connect { background: #1e7e34; }  /* white text 5.1:1 in every skin */
 .btn-connect:hover { background: #1c7430; }

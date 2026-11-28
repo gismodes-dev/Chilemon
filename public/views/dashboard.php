@@ -138,7 +138,7 @@ $systemInfo = $systemInfo ?? [
 
                 <!-- AllStarLink Dropdown Inicio -->
                 <div class="dropdown">
-                    <button class="btn btn-outline-custom dropdown-toggle"
+                    <button class="btn btn-outline-secondary dropdown-toggle"
                             type="button"
                             data-bs-toggle="dropdown"
                             aria-expanded="false">
@@ -191,7 +191,7 @@ $systemInfo = $systemInfo ?? [
 
                     <!-- ChileMon Dropdown Inicio -->
                     <div class="dropdown">
-                        <button class="btn btn-outline-warning dropdown-toggle"
+                        <button class="btn btn-outline-secondary dropdown-toggle"
                                 type="button"
                                 data-bs-toggle="dropdown"
                                 aria-expanded="false">
@@ -225,21 +225,21 @@ $systemInfo = $systemInfo ?? [
                         </ul>
                     </div>
                     <!-- ChileMon Dropdown Fin -->
-                    <button class="btn btn-outline-primary" onclick="window.open('https://github.com/gismodes37/Chilemon/blob/main/docs/soporte.md', '_blank')">
+                    <button class="btn btn-outline-secondary" onclick="window.open('https://github.com/gismodes37/Chilemon/blob/main/docs/soporte.md', '_blank')">
                         <i class="bi bi-globe"></i> Soporte
                     </button>
-                    <button class="btn btn-outline-primary" onclick="window.open('https://www.qsl.net/ca2iig/', '_blank')">
+                    <button class="btn btn-outline-secondary" onclick="window.open('https://www.qsl.net/ca2iig/', '_blank')">
                         <i class="bi bi-globe"></i> Web Site Desarrollador
                     </button>
 
                     <?php if (defined('HUB_URL') && HUB_URL !== ''): ?>
                     <?php $mapUrl = HUB_MODE ? rtrim(BASE_URL, '/') . '/map.php' : rtrim(HUB_URL, '/') . '/map.php'; ?>
-                    <button class="btn btn-outline-success" onclick="window.open('<?= $mapUrl ?>', '<?= HUB_MODE ? '_self' : '_blank' ?>')">
+                    <button class="btn btn-outline-secondary" onclick="window.open('<?= $mapUrl ?>', '<?= HUB_MODE ? '_self' : '_blank' ?>')">
                         <i class="bi bi-map"></i> ChileMon Map
                     </button>
                     
                     <?php endif; ?>
-                    <button class="btn btn-outline-info" id="btn-audio-settings"
+                    <button class="btn btn-outline-secondary" id="btn-audio-settings"
                         title="Configuración de audio">
                         <i class="bi bi-sliders"></i> Audio
                     </button>
@@ -248,7 +248,7 @@ $systemInfo = $systemInfo ?? [
                         title="Descargar instalador del Companion (audio nativo)">
                         <i class="bi bi-download"></i> Companion App
                     </button>
-                    <button class="btn btn-outline-warning" id="btn-settings"
+                    <button class="btn btn-outline-secondary" id="btn-settings"
                         data-bs-toggle="modal" data-bs-target="#toolsModal"
                         title="Herramientas disponibles para la PC">
                         <i class="bi bi-gear"></i> Settings
