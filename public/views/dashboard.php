@@ -574,7 +574,7 @@ $systemInfo = $systemInfo ?? [
     <div class="row mt-4" id="system-info-section">
         <div class="col-md-12">
             <div class="card system-card">
-                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <div class="card-header text-bg-info d-flex justify-content-between align-items-center">
                     <h2 class="h6 mb-0">
                         <i class="bi bi-raspberry-pi"></i> Información del Sistema - Raspberry Pi
                     </h2>

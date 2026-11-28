@@ -182,8 +182,9 @@ $serverLabelEsc = htmlspecialchars($serverLabel, ENT_QUOTES, 'UTF-8');
 
     .tagline{
       font-size: clamp(14px, 1.6vw, 20px);
-      opacity: 1.95;
       margin-top: 6%;
+      /* The tagline sits on the flag artwork; a tight dark halo keeps it legible. */
+      text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6);
       max-width: 46ch;
     }
 

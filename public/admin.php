@@ -212,6 +212,10 @@ try {
     .stat-card { border-radius: 10px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
     .stat-card:hover { transform: translateY(-3px); }
     .node-id { font-family: 'Courier New', monospace; color: var(--cm-blue); font-weight: bold; }
+    /* Contrast (WCAG 1.4.3): status text on the blue header, cyan text on white. */
+    .admin-header .text-success { color: #c4f8d8 !important; }
+    .admin-header .text-warning { color: #ffd76a !important; }
+    .text-info { color: var(--bs-info-text-emphasis) !important; }
   </style>
 </head>
 <body>
