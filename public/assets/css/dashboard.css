@@ -1341,3 +1341,16 @@ body.has-relative-header {
     max-height: 200px;
     overflow-y: auto;
 }
+/* Keyboard focus: one ring for every control, both themes (WCAG 2.4.7). */
+:root {
+    --cm-focus-ring: #0a58ca;
+}
+
+[data-bs-theme="dark"] {
+    --cm-focus-ring: #8ab4ff;
+}
+
+:focus-visible {
+    outline: 3px solid var(--cm-focus-ring);
+    outline-offset: 2px;
+}

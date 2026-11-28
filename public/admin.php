@@ -187,7 +187,7 @@ try {
     $nodos = $db->query("SELECT node_id, users, last_seen FROM nodes ORDER BY last_seen DESC LIMIT 50")->fetchAll();
 
     // Eventos recientes
-    $eventos = $db->query("SELECT id, node_id, event_type, username, created_at FROM node_events ORDER BY id DESC LIMIT 20")->fetchAll();
+    $eventos = $db->query("SELECT id, node_number, event_type, details, created_at FROM node_events ORDER BY id DESC LIMIT 20")->fetchAll();
 
 } catch (\Throwable $e) {
     $dbError = $e->getMessage();
@@ -249,7 +249,7 @@ try {
 
   <?php if ($dbError): ?>
     <div class="alert alert-danger">
-      <h5><i class="bi bi-exclamation-triangle"></i> Error de base de datos</h5>
+      <h2 class="h5"><i class="bi bi-exclamation-triangle"></i> Error de base de datos</h2>
       <p class="mb-0"><?= htmlspecialchars($dbError, ENT_QUOTES, 'UTF-8') ?></p>
     </div>
   <?php else: ?>
@@ -259,7 +259,7 @@ try {
     <div class="col-md-3 mb-3">
       <div class="card stat-card">
         <div class="card-body text-center">
-          <h2 class="text-primary"><?= $stats['total_nodos'] ?></h2>
+          <p class="h2 mb-0 text-primary"><?= $stats['total_nodos'] ?></p>
           <p class="text-muted mb-0"><i class="bi bi-diagram-3"></i> Nodos</p>
         </div>
       </div>
@@ -267,7 +267,7 @@ try {
     <div class="col-md-3 mb-3">
       <div class="card stat-card">
         <div class="card-body text-center">
-          <h2 class="text-info"><?= $stats['total_eventos'] ?></h2>
+          <p class="h2 mb-0 text-info"><?= $stats['total_eventos'] ?></p>
           <p class="text-muted mb-0"><i class="bi bi-activity"></i> Eventos</p>
         </div>
       </div>
@@ -275,7 +275,7 @@ try {
     <div class="col-md-3 mb-3">
       <div class="card stat-card">
         <div class="card-body text-center">
-          <h2 class="text-success"><?= $stats['total_usuarios'] ?></h2>
+          <p class="h2 mb-0 text-success"><?= $stats['total_usuarios'] ?></p>
           <p class="text-muted mb-0"><i class="bi bi-people"></i> Usuarios</p>
         </div>
       </div>
@@ -283,7 +283,7 @@ try {
     <div class="col-md-3 mb-3">
       <div class="card stat-card">
         <div class="card-body text-center">
-          <h2 style="color: #e83e8c;"><?= $stats['total_favoritos'] ?></h2>
+          <p class="h2 mb-0" style="color: #e83e8c;"><?= $stats['total_favoritos'] ?></p>
           <p class="text-muted mb-0"><i class="bi bi-star"></i> Favoritos</p>
         </div>
       </div>
@@ -294,7 +294,7 @@ try {
     <div class="col-md-6 mb-3">
       <div class="card stat-card">
         <div class="card-body text-center">
-          <h2 class="text-success"><?= $stats['eventos_connect'] ?></h2>
+          <p class="h2 mb-0 text-success"><?= $stats['eventos_connect'] ?></p>
           <p class="text-muted mb-0"><i class="bi bi-box-arrow-in-right"></i> Conexiones</p>
         </div>
       </div>
@@ -302,7 +302,7 @@ try {
     <div class="col-md-6 mb-3">
       <div class="card stat-card">
         <div class="card-body text-center">
-          <h2 class="text-danger"><?= $stats['eventos_disconnect'] ?></h2>
+          <p class="h2 mb-0 text-danger"><?= $stats['eventos_disconnect'] ?></p>
           <p class="text-muted mb-0"><i class="bi bi-box-arrow-right"></i> Desconexiones</p>
         </div>
       </div>
@@ -312,7 +312,7 @@ try {
   <!-- System Info -->
   <div class="card mb-4">
     <div class="card-header">
-      <h5 class="mb-0"><i class="bi bi-info-circle"></i> Información del Sistema</h5>
+      <h2 class="h5 mb-0"><i class="bi bi-info-circle"></i> Información del Sistema</h2>
     </div>
     <div class="card-body">
       <div class="row g-3">
@@ -364,7 +364,7 @@ try {
   <?php if (!empty($nodos)): ?>
   <div class="card mb-4">
     <div class="card-header">
-      <h5 class="mb-0"><i class="bi bi-diagram-3"></i> Nodos registrados (<?= count($nodos) ?>)</h5>
+      <h2 class="h5 mb-0"><i class="bi bi-diagram-3"></i> Nodos registrados (<?= count($nodos) ?>)</h2>
     </div>
     <div class="card-body p-0">
       <div class="table-responsive">
@@ -395,7 +395,7 @@ try {
   <?php if (!empty($eventos)): ?>
   <div class="card">
     <div class="card-header">
-      <h5 class="mb-0"><i class="bi bi-activity"></i> Eventos recientes (<?= count($eventos) ?>)</h5>
+      <h2 class="h5 mb-0"><i class="bi bi-activity"></i> Eventos recientes (<?= count($eventos) ?>)</h2>
     </div>
     <div class="card-body p-0">
       <div class="table-responsive">
@@ -405,7 +405,7 @@ try {
               <th>ID</th>
               <th>Nodo</th>
               <th>Tipo</th>
-              <th>Usuario</th>
+              <th>Detalle</th>
               <th>Fecha</th>
             </tr>
           </thead>
@@ -413,7 +413,7 @@ try {
             <?php foreach ($eventos as $e): ?>
             <tr>
               <td><?= (int)($e['id'] ?? 0) ?></td>
-              <td><span class="node-id"><?= htmlspecialchars((string)($e['node_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span></td>
+              <td><span class="node-id"><?= htmlspecialchars((string)($e['node_number'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span></td>
               <td>
                 <?php $tipo = $e['event_type'] ?? ''; ?>
                 <?php if ($tipo === 'connect'): ?>
@@ -424,7 +424,7 @@ try {
                   <span class="badge bg-secondary"><?= htmlspecialchars((string)$tipo, ENT_QUOTES, 'UTF-8') ?></span>
                 <?php endif; ?>
               </td>
-              <td><?= htmlspecialchars((string)($e['username'] ?? '--'), ENT_QUOTES, 'UTF-8') ?></td>
+              <td><?= htmlspecialchars((string)($e['details'] ?? '--'), ENT_QUOTES, 'UTF-8') ?></td>
               <td><?= htmlspecialchars((string)($e['created_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
             </tr>
             <?php endforeach; ?>
@@ -441,7 +441,7 @@ try {
   <?php if ($dbError === null): ?>
   <div class="card mb-4">
     <div class="card-header">
-      <h5 class="mb-0"><i class="bi bi-people-fill"></i> Gestión de Usuarios</h5>
+      <h2 class="h5 mb-0"><i class="bi bi-people-fill"></i> Gestión de Usuarios</h2>
     </div>
     <div class="card-body p-0">
       <div class="table-responsive">
@@ -504,7 +504,7 @@ try {
   <!-- Create User -->
   <div class="card mb-4">
     <div class="card-header">
-      <h5 class="mb-0"><i class="bi bi-person-plus"></i> Crear Usuario</h5>
+      <h2 class="h5 mb-0"><i class="bi bi-person-plus"></i> Crear Usuario</h2>
     </div>
     <div class="card-body">
       <?php if ($actionMsg !== ''): ?>

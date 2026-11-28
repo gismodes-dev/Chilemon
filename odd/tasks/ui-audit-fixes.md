@@ -1,0 +1,38 @@
+# UI audit fixes — impeccable audit of the PHP panel (9/20)
+
+Branch: `fix/ui-audit` (stacked on `fix/docker-dev-env`) · Delivery: one work-unit commit per impeccable command, no push/PR without explicit approval · Runner: dev container (`docker compose up -d --build`) + impeccable detector via CDP; `vendor/bin/phpunit` unavailable (no composer.json)
+
+## Specs
+
+**S1** — `harden`: admin panel must load without `SQLSTATE[HY000]: General error: 1 no such column: node_id`; keyboard focus visible (`:focus-visible`); login labels associated with inputs; no skipped heading levels in dashboard/admin; "Usuarios" stat shows the real count.
+
+**S2** — `colorize`: status badges/text reach WCAG AA (white on `#ffc107` 1.6:1, white on `#0dcaf0` 2.0:1, `#0d6efd` on `#212529` 3.4:1, admin `#bfa233` on blue 3.4:1, login 3.2:1).
+
+**S3** — `typeset`: no functional text below 11px (table badges, spectrum labels, PTT); body text ≥ 12px.
+
+**S4** — `layout`: the fixed PTT widget must not cover the node filter, table actions (desktop) or "Conectar" (mobile).
+
+**S5** — `optimize`: `dashboard.js` / `ptt-widget.js` cacheable (no `?v=time()`); vendors served locally so an offline node keeps styles/icons; Leaflet loaded only when the map is used.
+
+**S6** — `animate`: `prefers-reduced-motion` alternative; no bounce easing.
+
+**S7** — `distill`: remove side-tab stripes and nested cards flagged by the detector.
+
+**S8** — `polish`: final pass; re-run audit.
+
+## Tasks
+
+- `T1` — S1, inline, **done** — admin schema columns, focus ring, login labels, heading levels, user count; RED 7 → GREEN; full suite = baseline (19 pre-existing failures)
+- `T2` — S2, inline, pending
+- `T3` — S3, inline, pending
+- `T4` — S4, inline, pending
+- `T5` — S5, inline, pending
+- `T6` — S6, inline, pending
+- `T7` — S7, inline, pending
+- `T8` — S8, inline, pending
+
+Route evidence: no Writer trigger (units touch the same `dashboard.css`, so they are not disjoint; each is small).
+
+## Log
+
+**L1** (2026-11-28) — User request after the audit report: "ejecuta todos en orden". Order from the report: harden → colorize → typeset → layout → optimize → animate → distill → polish.

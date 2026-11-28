@@ -228,15 +228,15 @@ $serverLabelEsc = htmlspecialchars($serverLabel, ENT_QUOTES, 'UTF-8');
           <input type="hidden" name="csrf_token" value="<?= $csrfEsc ?>">
 
           <div class="mb-3">
-            <label class="form-label">Nombre de usuario</label>
-            <input class="form-control" name="username" required
+            <label class="form-label" for="login-username">Nombre de usuario</label>
+            <input class="form-control" id="login-username" name="username" required
                    autocomplete="username" autocapitalize="none" spellcheck="false"
                    value="<?= $oldUserEsc ?>">
           </div>
 
           <div class="mb-3">
-            <label class="form-label">Contraseña</label>
-            <input class="form-control" type="password" name="password" required
+            <label class="form-label" for="login-password">Contraseña</label>
+            <input class="form-control" id="login-password" type="password" name="password" required
                    autocomplete="current-password">
           </div>
 
