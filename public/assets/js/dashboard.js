@@ -130,6 +130,50 @@ async function postForm(url, dataObj) {
 }
 
 /**
+ * Envía un POST multipart con CSRF, usado para subir el respaldo de favoritos.
+ * Espeja el manejo de errores de postForm() sin forzar Content-Type (el
+ * browser debe generar el boundary de FormData).
+ *
+ * @param {string} url - Ruta relativa a `base`.
+ * @param {FormData} formData - Body ya construido por el llamador.
+ * @returns {Promise<Object|null>} JSON de respuesta del servidor.
+ * @throws {Error} Si la respuesta no es OK (incluye 401).
+ */
+async function postFormData(url, formData) {
+  const csrf = getCsrfToken();
+  if (csrf && !formData.has("csrf_token")) {
+    formData.append("csrf_token", csrf);
+  }
+
+  const res = await fetch(base + url, {
+    method: "POST",
+    body: formData,
+    credentials: "same-origin",
+  });
+
+  let json = null;
+  try {
+    json = await res.json();
+  } catch (e) {
+    json = null;
+  }
+
+  if (res.status === 401) {
+    handleUnauthorized();
+    throw new Error("Unauthorized");
+  }
+
+  if (!res.ok) {
+    const msg = json && (json.error || json.message)
+      ? json.error || json.message
+      : `HTTP ${res.status}`;
+    throw new Error(msg);
+  }
+
+  return json;
+}
+
+/**
  * Realiza un GET y retorna el JSON de respuesta.
  * Usado para consultar endpoints de lectura (nodos, favoritos, etc.).
  *
@@ -942,6 +986,29 @@ function setupFavoritesModal() {
     });
   }
 
+  // Respaldo de favoritos: descargar e importar la lista en JSON
+  const btnExport = document.getElementById("fav_export");
+  if (btnExport) {
+    btnExport.addEventListener("click", (e) => {
+      e.preventDefault();
+      return favoritesExport();
+    });
+  }
+
+  const btnImport = document.getElementById("fav_import_btn");
+  const inputImport = document.getElementById("fav_import_file");
+  if (btnImport && inputImport) {
+    btnImport.addEventListener("click", (e) => {
+      e.preventDefault();
+      inputImport.click();
+    });
+    inputImport.addEventListener("change", () => {
+      const file = inputImport.files && inputImport.files[0];
+      inputImport.value = "";
+      return favoritesImport(file);
+    });
+  }
+
   // Botón de limpiar el formulario de agregar/editar favorito
   const btnClear = document.getElementById("fav_clear");
   if (btnClear) {
@@ -1203,6 +1270,82 @@ async function favoritesReload() {
   } catch (err) {
     if (err.message !== "Unauthorized") {
       tbody.innerHTML = `<tr><td colspan="4" class="text-danger">Error: ${escapeHtml(err.message)}</td></tr>`;
+    }
+  }
+}
+
+/**
+ * Actualiza la línea de estado del respaldo dentro del modal.
+ */
+function favoritesSetBackupStatus(message) {
+  const el = document.getElementById("fav-backup-status");
+  if (el) el.textContent = message;
+}
+
+/**
+ * Descarga los favoritos actuales como un JSON versionado y portable.
+ * Reutiliza list.php para no duplicar autenticación ni rate limiting.
+ */
+async function favoritesExport() {
+  try {
+    const json = await getJson("api/favorites/list.php");
+    if (!json || !json.success) {
+      throw new Error(json && json.error ? json.error : "No se pudo leer la lista");
+    }
+
+    const items = (json.items || []).map(function (it) {
+      return {
+        node_id: String(it.node_id ?? ""),
+        alias: String(it.alias ?? ""),
+        description: String(it.description ?? ""),
+      };
+    });
+
+    const payload = {
+      format: "chilemon-favorites",
+      version: 1,
+      exported_at: new Date().toISOString(),
+      items: items,
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "chilemon-favorites-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+
+    favoritesSetBackupStatus(`${items.length} nodos descargados.`);
+  } catch (err) {
+    if (err.message !== "Unauthorized") {
+      favoritesSetBackupStatus(`Error al descargar: ${err.message}`);
+    }
+  }
+}
+
+/**
+ * Sube un respaldo JSON. El servidor solo agrega nodos que falten:
+ * nunca elimina ni sobrescribe favoritos ya existentes.
+ */
+async function favoritesImport(file) {
+  if (!file) return;
+
+  favoritesSetBackupStatus(`Importando ${file.name}...`);
+  const formData = new FormData();
+  formData.append("file", file, file.name);
+
+  try {
+    const json = await postFormData("api/favorites/import.php", formData);
+    favoritesSetBackupStatus(
+      `Importados ${json.imported} nodos; ${json.skipped} omitidos de ${json.received}.`
+    );
+    await favoritesReload();
+  } catch (err) {
+    if (err.message !== "Unauthorized") {
+      favoritesSetBackupStatus(`Error al importar: ${err.message}`);
     }
   }
 }

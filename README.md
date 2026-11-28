@@ -244,6 +244,8 @@ ChileMon **does not replace Supermon**, but instead offers a modern alternative 
 
 ![Favorites](docs/assets/img/favorites.png)
 
+The favorites modal can download the list as a versioned JSON file and upload it again after a reinstall. Import only adds nodes that are missing: existing favorites are never overwritten or deleted, so restoring onto a machine that already has favorites is safe. Download the file before formatting the Pi and upload it once the new install is running.
+
 ---
 
 

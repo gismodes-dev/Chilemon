@@ -242,6 +242,8 @@ ChileMon **no reemplaza Supermon**, sino que ofrece una alternativa moderna para
 
 ![Favorites](docs/assets/img/favorites.png)
 
+El modal de favoritos permite descargar la lista en un archivo JSON versionado y volver a subirla después de una reinstalación. La importación solo agrega los nodos que faltan: nunca sobrescribe ni elimina favoritos existentes, así que restaurar sobre una lista ya cargada es seguro. Descargá el archivo antes de formatear la Pi y subilo cuando la instalación nueva esté funcionando.
+
 ---
 
 # 🚀 Instalación

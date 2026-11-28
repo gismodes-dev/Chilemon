@@ -832,6 +832,21 @@ $systemInfo = $systemInfo ?? [
 
                     <hr class="my-4">
 
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-success" id="fav_export">
+                                <i class="bi bi-download"></i> Descargar lista
+                            </button>
+                            <button type="button" class="btn btn-outline-info" id="fav_import_btn">
+                                <i class="bi bi-upload"></i> Importar lista
+                            </button>
+                            <input type="file" id="fav_import_file" accept=".json,application/json" class="d-none">
+                        </div>
+                        <small class="text-muted" id="fav-backup-status">
+                            Descargá la lista antes de formatear la Pi y volvé a subirla después.
+                        </small>
+                    </div>
+
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h6 class="mb-0">Mis nodos</h6>
                         <button class="btn btn-sm btn-outline-primary" id="fav_reload">
