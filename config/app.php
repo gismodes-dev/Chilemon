@@ -49,6 +49,10 @@ if (!defined('HEADER_TAGLINE')) {
 if (!defined('APP_NAME')) {
     define('APP_NAME', 'ChileMon');
 }
+if (!defined('APP_VERSION')) {
+    // Single source of truth for the release version. Bump it on every release.
+    define('APP_VERSION', '0.4.1');
+}
 if (!defined('APP_ENV')) {
     // dev|prod (default prod)
     define('APP_ENV', getenv('CHILEMON_ENV') ?: 'prod');

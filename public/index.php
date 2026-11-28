@@ -14,10 +14,6 @@ require_once ROOT_PATH . '/app/autoload.php';
 use App\Auth\Auth;
 use App\Controllers\DashboardController;
 
-if (!defined('APP_VERSION')) {
-    define('APP_VERSION', '0.4.1');
-}
-
 // 3. Verificación de Seguridad y Sesión
 Auth::startSession();
 Auth::requireLogin();
