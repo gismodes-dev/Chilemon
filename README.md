@@ -312,6 +312,8 @@ To remove the companion completely — for a clean test or a different PC — ru
 
 `main` is the installable branch. The commands above always use it, so there is no need to choose a branch or a tag manually.
 
+Apply updates from the dashboard: the admin badge starts pulsing when a new commit reaches `main`, and a click opens the confirmation modal. Do not add a cron job or any other automatic `git pull` — it would install commits before the badge can announce them and bypass the confirmation step.
+
 ---
 
 ### 🖥️ Option 3: Virtual Machine with Debian 13 + ASL3 + ChileMon
