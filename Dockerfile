@@ -19,8 +19,7 @@ WORKDIR /opt/chilemon
 # Copiar los archivos de la aplicación para que no dependa solo de volumenes (Proxmox)
 COPY . /opt/chilemon/
 
-# Dev-only: the real wrapper runs against a fake asterisk binary, so node-id
-# validation in bin/chilemon-rpt is exercised without a radio node.
+# Dev-only: bin/chilemon-rpt runs unmodified; only the asterisk binary is faked.
 # sed strips CRLF in case the repo was checked out on Windows.
 COPY bin/chilemon-rpt /usr/local/bin/chilemon-rpt
 COPY docker/asterisk-mock.sh /usr/sbin/asterisk
