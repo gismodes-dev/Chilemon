@@ -27,6 +27,7 @@ from typing import Any, Callable, Optional
 from companion.session import CompanionSession
 from companion.audio import AudioEngine
 from companion.ws_server import WSServer
+from companion import windows_volume
 from companion.discovery import find_reachable_pi, probe_local_subnet
 
 # Windows Firewall check (optional — best-effort, never blocks startup)
@@ -142,6 +143,9 @@ class CompanionApp:
 
         # Browser -> Companion: host used to reach the dashboard
         self.ws_server.on_host = self._on_dashboard_host
+
+        # Browser -> Companion: volume sliders (additive WS message)
+        self.ws_server.on_volume = self._on_volume
 
         # Audio -> Session: TX audio forwarding
         self.audio.on_tx_audio = self._on_audio_tx
@@ -345,6 +349,27 @@ class CompanionApp:
         await self.session.set_endpoint(reachable, port)
         await self._save_config(reachable, port)
         return True
+
+    def _on_volume(self, rx: float, tx: float) -> None:
+        """Apply the dashboard sliders to the live audio path.
+
+        Windows endpoint volume is set first: an OS-muted microphone produces
+        all-zero samples that no software gain can amplify. When that control
+        is unavailable, software gain alone implements the full slider range.
+        """
+        os_controlled = windows_volume.set_levels(mic=tx, speaker=rx)
+        if os_controlled:
+            # Up to 100% the OS level is the volume; above it, software gain
+            # supplies the boost without double-attenuating the signal.
+            software_rx = 1.0 if rx <= 1.0 else rx
+            software_tx = 1.0 if tx <= 1.0 else tx
+        else:
+            software_rx, software_tx = rx, tx
+        self.audio.set_gain(rx=software_rx, tx=software_tx)
+        logger.info(
+            "Volume set from dashboard: RX=%s TX=%s (windows=%s)",
+            rx, tx, os_controlled,
+        )
 
     async def _on_dashboard_host(self, host: str) -> None:
         """Re-verify using the address the dashboard was reached through."""

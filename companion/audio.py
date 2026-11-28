@@ -31,6 +31,19 @@ from companion.jitter_buffer import JitterBuffer, AudioFrame
 
 logger = logging.getLogger("companion.audio")
 
+
+def apply_gain(samples: np.ndarray, gain: float) -> np.ndarray:
+    """Scale int16 samples without integer wraparound.
+
+    At the default gain of 1.0 the original array is returned unchanged, so
+    the established 20 ms capture/playback path keeps its exact byte path.
+    """
+    if gain == 1.0:
+        return samples
+    scaled = samples.astype(np.float32) * float(gain)
+    return np.clip(scaled, -32768, 32767).astype(np.int16)
+
+
 # Audio constants
 RATE = 8000  # ulaw is 8 kHz
 FRAMES_PER_BUFFER = 160  # 20 ms at 8000 Hz
@@ -181,6 +194,10 @@ class AudioEngine:
         self._last_input_callback = 0.0
         self._last_output_callback = 0.0
 
+        # Dashboard-controlled software gain. 1.0 is the existing pipeline.
+        self._rx_gain = 1.0
+        self._tx_gain = 1.0
+
         # Device identity captured when the streams were opened. Compared
         # against a fresh resolution so a changed OS default is picked up.
         self._input_device_id = -1
@@ -221,6 +238,15 @@ class AudioEngine:
         # argument is optional so pre-existing two-argument hooks keep working.
         self.on_levels: Optional[Callable[..., None]] = None
         self.on_tx_state: Optional[Callable[[str], None]] = None
+
+    def set_gain(self, rx: float = 1.0, tx: float = 1.0) -> None:
+        """Set playback (RX) and microphone (TX) software gain.
+
+        The dashboard sliders use 0..2. Values are plain floats read once per
+        20 ms callback, so no lock is needed on the PortAudio threads.
+        """
+        self._rx_gain = max(0.0, min(2.0, float(rx)))
+        self._tx_gain = max(0.0, min(2.0, float(tx)))
 
     # -- Lifecycle --
 
@@ -547,6 +573,11 @@ class AudioEngine:
         if not self._running or self.on_tx_audio is None:
             return
 
+        # Apply dashboard TX gain only when a slider moved off 100%. At the
+        # default the original ndarray path stays byte-for-byte unchanged.
+        if self._tx_gain != 1.0:
+            indata = apply_gain(indata, self._tx_gain)
+
         # Convert PCM int16 -> ulaw
         pcm_bytes = indata.tobytes()
         ulaw_payload = lin2ulaw(pcm_bytes)
@@ -585,6 +616,11 @@ class AudioEngine:
             # Convert ulaw -> PCM int16 (mono)
             pcm_bytes = ulaw2lin(ulaw_payload)
             mono_data = np.frombuffer(pcm_bytes, dtype=np.int16).reshape(-1, 1)
+
+            # RX gain is skipped entirely at 100% so existing playback bytes
+            # are not resampled or reallocated on every 20 ms frame.
+            if self._rx_gain != 1.0:
+                mono_data = apply_gain(mono_data, self._rx_gain)
             
             # Duplicate to stereo if output has 2 channels
             if outdata.shape[1] == 2:

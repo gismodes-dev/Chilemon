@@ -27,11 +27,23 @@ MSG_DTMF = "dtmf"
 MSG_STATUS = "status"
 MSG_CALL = "call"
 MSG_HOST = "host"
+MSG_VOLUME = "volume"
 
 # Message types (companion -> browser)
 MSG_STATUS_RESP = "status"
 MSG_AUDIO_LEVEL = "audio_level"
 MSG_ERROR = "error"
+
+
+def _clamp_volume(value) -> float:
+    """Accept dashboard slider values 0..2, ignore junk and NaN."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return 1.0
+    if number != number:
+        return 1.0
+    return max(0.0, min(2.0, number))
 
 
 class WSServer:
@@ -64,6 +76,7 @@ class WSServer:
         self.on_call: Optional[Callable[[str], Awaitable[None]]] = None
         self.on_hangup: Optional[Callable[[], Awaitable[None]]] = None
         self.on_host: Optional[Callable[[str], Awaitable[None]]] = None
+        self.on_volume: Optional[Callable[[float, float], None]] = None
 
     # -- Lifecycle --
 
@@ -187,6 +200,12 @@ class WSServer:
             host = str(payload.get("host", "")).strip()
             if host and self.on_host:
                 await self.on_host(host)
+
+        elif msg_type == MSG_VOLUME:
+            rx = _clamp_volume(payload.get("rx", 1.0))
+            tx = _clamp_volume(payload.get("tx", 1.0))
+            if self.on_volume:
+                self.on_volume(rx, tx)
 
         elif msg_type == MSG_STATUS:
             await self._send_status(ws)
