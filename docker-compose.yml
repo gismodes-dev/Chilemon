@@ -8,9 +8,15 @@ services:
       - .:/opt/chilemon
       - chilemon_data:/opt/chilemon/data
       - chilemon_logs:/opt/chilemon/logs
+    # Dev-only values: never reuse these on a real node.
     environment:
+      - CHILEMON_ENV=dev
       - CHILEMON_NODE=494780
-      - APP_ENV=local
+      - CHILEMON_AMI_PASS=dev
+      - CHILEMON_IAX_PHONE_PASS=dev
+      - CHILEMON_WEBRTC_SECRET=dev
+      - CHILEMON_ADMIN_USER=admin
+      - CHILEMON_ADMIN_PASS=admin1234
     restart: unless-stopped
 
 volumes:
