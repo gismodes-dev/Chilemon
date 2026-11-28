@@ -20,3 +20,16 @@ def test_dock_spans_the_bottom_edge() -> None:
     dock = re.findall(r"\n\.ptt-widget\s*\{([^}]*)\}", CSS)[-1]
     for rule in ("left: 0", "right: 0", "bottom: 0", "flex-direction: row"):
         assert rule in dock
+
+
+def test_dock_height_is_fixed_and_declared_once() -> None:
+    blocks = re.findall(r"\n\.ptt-widget\s*\{([^}]*)\}", CSS)
+    assert len(blocks) == 1, "dock rules must live in a single .ptt-widget block"
+    assert "height: var(--cm-ptt-dock-height)" in blocks[0]
+    assert "flex-wrap: nowrap" in blocks[0]
+
+
+def test_long_status_text_is_truncated_not_wrapped() -> None:
+    status = re.search(r"\n\.ptt-status-text\s*\{([^}]*)\}", CSS).group(1)
+    for rule in ("white-space: nowrap", "overflow: hidden", "text-overflow: ellipsis"):
+        assert rule in status

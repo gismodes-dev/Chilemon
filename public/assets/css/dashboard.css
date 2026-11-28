@@ -850,22 +850,32 @@ body.has-relative-header {
    ChileMon — PTT Widget (WebRTC Audio Bridge)
    ========================================= */
 
+/* PTT dock: a persistent control bar on the bottom edge. As a floating card
+   it covered right-aligned content (node filter, table actions, "Conectar"
+   on mobile). The bar has a fixed height and the page reserves it, so nothing
+   ever sits beneath it; long status text is truncated instead of wrapping. */
+:root { --cm-ptt-dock-height: 72px; }
+body:has(#ptt-widget) { padding-bottom: calc(var(--cm-ptt-dock-height) + 1rem); }
+
 .ptt-widget {
     position: fixed;
-    bottom: 80px;
-    right: 20px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--cm-ptt-dock-height);
     z-index: 1050;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 12px;
     background: rgba(4, 18, 85, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 16px;
-    padding: 12px 14px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0 16px;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
     transition: opacity 0.3s ease, transform 0.3s ease;
     user-select: none;
     -webkit-user-select: none;
@@ -876,9 +886,8 @@ body.has-relative-header {
     display: flex;
     align-items: center;
     gap: 6px;
-    width: 100%;
+    min-width: 0;
     justify-content: center;
-    margin-bottom: 2px;
 }
 
 /* Status indicator dot */
@@ -930,11 +939,15 @@ body.has-relative-header {
     color: rgba(255, 255, 255, 0.85);
     white-space: nowrap;
     letter-spacing: 0.3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 32vw;
 }
 
 /* Volume bar container */
 .ptt-volume-bar {
-    width: 100%;
+    width: 120px;
+    flex-shrink: 0;
     height: 4px;
     background: rgba(255, 255, 255, 0.12);
     border-radius: 2px;
@@ -992,9 +1005,8 @@ body.has-relative-header {
 /* Connect button — shown before AudioContext unlock */
 .ptt-connect-btn {
     display: block;
-    width: 100%;
+    flex-shrink: 0;
     padding: 8px 12px;
-    margin-bottom: 8px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
     background: linear-gradient(135deg, #1a7a4c, #0d5c33);
@@ -1051,10 +1063,12 @@ body.has-relative-header {
    ========================================= */
 @media (max-width: 576px) {
     .ptt-widget {
-        bottom: 16px;
-        right: 12px;
-        padding: 10px 12px;
-        border-radius: 14px;
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .ptt-volume-bar {
+        width: 56px;
     }
 
     .ptt-button {
@@ -1411,34 +1425,6 @@ body.has-relative-header {
 
 .quick-info-item .temp-low { color: #6ee7a0; }
 
-/* PTT dock: a persistent control bar on the bottom edge. As a floating card
-   it covered right-aligned content (node filter, table actions, "Conectar"
-   on mobile); the page reserves the bar's height so nothing sits beneath it. */
-:root { --cm-ptt-dock-height: 72px; }
-body:has(#ptt-widget) { padding-bottom: calc(var(--cm-ptt-dock-height) + 1rem); }
-
-.ptt-widget {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    min-height: var(--cm-ptt-dock-height);
-    flex-direction: row;
-    justify-content: center;
-    gap: 12px;
-    padding: 8px 16px;
-    border-width: 1px 0 0;
-    border-radius: 0;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
-}
-
-.ptt-widget .ptt-header { width: auto; margin-bottom: 0; }
-.ptt-widget .ptt-volume-bar { width: 120px; }
-.ptt-widget .ptt-connect-btn { width: auto; margin-bottom: 0; }
-
-@media (max-width: 576px) {
-    .ptt-widget { bottom: 0; right: 0; gap: 8px; padding: 8px 10px; }
-    .ptt-widget .ptt-volume-bar { width: 56px; }
-}
 
 /* Reduced motion: infinite scaling pulses stop; the state stays readable
    through color (RX/TX badges, PTT status, update button), and the PTT
