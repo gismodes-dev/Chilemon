@@ -36,7 +36,7 @@ try {
 // Build base response
 $response = [
     'status'  => 'ok',
-    'version' => defined('APP_VERSION') ? APP_VERSION : '0.4.0',
+    'version' => defined('APP_VERSION') ? APP_VERSION : '0.4.1',
     'php'     => PHP_VERSION,
     'sqlite'  => '',
     'time'    => date('Y-m-d H:i:s'),
