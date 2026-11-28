@@ -36,3 +36,9 @@ Route evidence: no Writer trigger (units touch the same `dashboard.css`, so they
 ## Log
 
 **L1** (2026-11-28) — User request after the audit report: "ejecuta todos en orden". Order from the report: harden → colorize → typeset → layout → optimize → animate → distill → polish.
+
+**L2** (2026-11-28) — Verification: baseline before T1 = 19 failing Python tests (installer/bash on Windows + one iax2), JS 35 pass, PHPUnit fatal in `tests/Security/CompanionIdentityTest.php:14` (pre-existing). After T8: same 19 failures, 325 passed; JS 35 pass; `git diff --check` clean. Re-audit 9/20 → 14/20 (`.impeccable/audit/2026-11-28T16-40-22Z__public.md`). Remaining: P2 hex/inline styles to tokens, P3 quick-access colors, P3 login brand style.
+
+**L3** (2026-11-28) — RDD: assess over `9e0b854..3fab8ef` = high / `review_due`. User granted review; START stopped with `lens_context_budget_exceeded` (21 files, 678 lines; minified Bootstrap in T5 is the likely cause). No authority created. Next: review as smaller candidates or skip — user decision. No push/PR.
+
+**L4** (2026-11-28) — User: "el estilo del login dejemoslo asi igual" — login brand style (cyan gradient, orb glow) stays as is; not a pending item. User: "si arranquemos separando el arreglo del admin" — admin node_events fix split into `fix/admin-node-events` from upstream `origin/main` (`97d3fd2`, which moved 5 commits past `8d2a5f7`) as `e6e4274` (admin.php 4 lines + tests/ui/admin_schema_test.py; RED 2 → GREEN; live admin loads). `fix/ui-audit` will need a rebase onto the new main before its PRs.
