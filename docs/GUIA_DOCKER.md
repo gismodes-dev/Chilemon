@@ -39,6 +39,8 @@ Al arrancar, el contenedor aplica el schema SQLite y crea el usuario administrad
 
 > **Solo para desarrollo:** Asterisk está simulado (`docker/asterisk-mock.sh`) y las credenciales de `docker-compose.yml` son valores de prueba. No uses esta configuración en un nodo real.
 
+> **Acceso solo local:** el puerto se publica en `127.0.0.1:8090`, por lo que el panel no es accesible desde otras máquinas de la red. Si necesitas abrirlo (por ejemplo, Docker en una VM remota), cambia el mapeo a `"8090:80"` en `docker-compose.yml` y cambia antes la contraseña del admin.
+
 **Crear usuarios adicionales (opcional):**
 ```bash
 docker-compose exec chilemon php bin/create-user.php
@@ -66,7 +68,7 @@ docker-compose exec chilemon bash
 
 ## 4. Resetear el Entorno (Peligro)
 
-Si algo se rompe y quieres empezar de cero (borra todo, incluyendo la base de datos creada):
+Si algo se rompe y quieres empezar de cero (borra todo: la base de datos, los logs y los respaldos guardados en los volúmenes `chilemon_data`, `chilemon_logs` y `chilemon_backups`):
 ```bash
 docker-compose down -v
 rm -f data/chilemon.sqlite
