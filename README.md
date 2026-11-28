@@ -314,6 +314,8 @@ To remove the companion completely — for a clean test or a different PC — ru
 
 Apply updates from the dashboard: the admin badge starts pulsing when a new commit reaches `main`, and a click opens the confirmation modal. Do not add a cron job or any other automatic `git pull` — it would install commits before the badge can announce them and bypass the confirmation step.
 
+Every release bumps `APP_VERSION` in `config/app.php` (for example `0.4.1` → `0.4.2`). No other file duplicates the version literal; the dashboard, admin page and health endpoint all read that single constant.
+
 ---
 
 ### 🖥️ Option 3: Virtual Machine with Debian 13 + ASL3 + ChileMon
