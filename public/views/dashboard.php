@@ -133,7 +133,7 @@ $systemInfo = $systemInfo ?? [
     <div class="acceso-rapido">
         <div class="row align-items-center">
             <div class="col-12">
-                <h5 class="mb-3"><i class="bi bi-grid-3x3-gap"></i> Accesos rápidos</h5>
+                <h2 class="h5 mb-3"><i class="bi bi-grid-3x3-gap"></i> Accesos rápidos</h2>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
 
                 <!-- AllStarLink Dropdown Inicio -->
@@ -291,7 +291,7 @@ $systemInfo = $systemInfo ?? [
     <div class="control-panel">
         <div class="row align-items-center">
             <div class="col-md-4">
-                <h5 class="mb-2"><i class="bi bi-lightning-charge"></i> Conexión rápida</h5>
+                <h2 class="h5 mb-2"><i class="bi bi-lightning-charge"></i> Conexión rápida</h2>
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-hash"></i></span>
                     <input type="text" id="node-number" class="form-control node-input" placeholder="Ej: 12345" maxlength="10">
@@ -338,12 +338,12 @@ $systemInfo = $systemInfo ?? [
 
     <div class="card shadow-sm">
         <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <h3 class="h5 mb-0">
+            <h2 class="h5 mb-0">
                 <i class="bi bi-diagram-3"></i> Nodos ASL Monitoreados
                 <span class="badge bg-light text-dark ms-2" id="total-nodes-badge">
                     <?= (int)($estadisticas['total_nodos'] ?? count($nodos)) ?>
                 </span>
-            </h3>
+            </h2>
             <div class="input-group" style="max-width: 250px;">
                 <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
                 <input type="text" id="node-search-filter" class="form-control border-start-0 ps-0" placeholder=" Filtrar nodos...">
@@ -512,7 +512,7 @@ $systemInfo = $systemInfo ?? [
 
     <div class="card shadow-sm mt-4">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h6 class="mb-0"><i class="bi bi-activity"></i> Actividad reciente</h6>
+            <h2 class="h6 mb-0"><i class="bi bi-activity"></i> Actividad reciente</h2>
             <span class="text-muted small">
                 <?= !empty($recentEvents) ? 'Últimos ' . count($recentEvents) : 'Sin eventos' ?>
             </span>
@@ -574,10 +574,10 @@ $systemInfo = $systemInfo ?? [
     <div class="row mt-4" id="system-info-section">
         <div class="col-md-12">
             <div class="card system-card">
-                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
-                    <h6 class="mb-0">
+                <div class="card-header text-bg-info d-flex justify-content-between align-items-center">
+                    <h2 class="h6 mb-0">
                         <i class="bi bi-raspberry-pi"></i> Información del Sistema - Raspberry Pi
-                    </h6>
+                    </h2>
                     <button class="btn btn-sm btn-light" onclick="refreshSystemInfo()">
                         <i class="bi bi-arrow-clockwise"></i>
                     </button>
@@ -586,9 +586,9 @@ $systemInfo = $systemInfo ?? [
                 <div class="card-body">
                     <div class="row" id="system-info">
                         <div class="col-md-3 mb-3">
-                            <div class="card h-100 system-card">
+                            <div class="h-100 system-stat">
                                 <div class="card-body">
-                                    <h6 class="card-title"><i class="bi bi-globe"></i> Red</h6>
+                                    <h3 class="h6 card-title"><i class="bi bi-globe"></i> Red</h3>
 
                                     <p class="mb-1">
                                         <small class="text-muted">IPv4:</small><br>
@@ -625,9 +625,9 @@ $systemInfo = $systemInfo ?? [
                         </div>
 
                         <div class="col-md-3 mb-3">
-                            <div class="card h-100 system-card">
+                            <div class="h-100 system-stat">
                                 <div class="card-body text-center">
-                                    <h6 class="card-title"><i class="bi bi-thermometer-half"></i> Temperatura CPU</h6>
+                                    <h3 class="h6 card-title"><i class="bi bi-thermometer-half"></i> Temperatura CPU</h3>
                                     <div class="temp-display mb-2 <?= ((float)$systemInfo['cpu_temp_c'] < 50) ? 'temp-low' : (((float)$systemInfo['cpu_temp_c'] < 70) ? 'temp-medium' : 'temp-high') ?>">
                                         <?= htmlspecialchars((string)$systemInfo['cpu_temp_c'], ENT_QUOTES, 'UTF-8') ?>°C
                                     </div>
@@ -649,9 +649,9 @@ $systemInfo = $systemInfo ?? [
                         </div>
 
                         <div class="col-md-3 mb-3">
-                            <div class="card h-100 system-card">
+                            <div class="h-100 system-stat">
                                 <div class="card-body">
-                                    <h6 class="card-title"><i class="bi bi-speedometer2"></i> Sistema</h6>
+                                    <h3 class="h6 card-title"><i class="bi bi-speedometer2"></i> Sistema</h3>
                                     <p class="mb-2">
                                         <i class="bi bi-pc text-primary"></i>
                                         <small class="text-muted">Hostname:</small><br>
@@ -672,9 +672,9 @@ $systemInfo = $systemInfo ?? [
                         </div>
 
                         <div class="col-md-3 mb-3">
-                            <div class="card h-100 system-card">
+                            <div class="h-100 system-stat">
                                 <div class="card-body">
-                                    <h6 class="card-title"><i class="bi bi-cpu"></i> Hardware RPi</h6>
+                                    <h3 class="h6 card-title"><i class="bi bi-cpu"></i> Hardware RPi</h3>
                                     <p class="mb-2">
                                         <small class="text-muted">CPU:</small><br>
                                         <span class="badge bg-secondary text-wrap text-break">
@@ -734,7 +734,7 @@ $systemInfo = $systemInfo ?? [
         <div class="col-md-4">
             <div class="card system-card">
                 <div class="card-header">
-                    <h6 class="mb-0"><i class="bi bi-cpu"></i> Sistema</h6>
+                    <h2 class="h6 mb-0"><i class="bi bi-cpu"></i> Sistema</h2>
                 </div>
                 <div class="card-body">
                     <p class="mb-1">
@@ -753,7 +753,7 @@ $systemInfo = $systemInfo ?? [
         <div class="col-md-4">
             <div class="card system-card">
                 <div class="card-header">
-                    <h6 class="mb-0"><i class="bi bi-graph-up"></i> Estadísticas</h6>
+                    <h2 class="h6 mb-0"><i class="bi bi-graph-up"></i> Estadísticas</h2>
                 </div>
                 <div class="card-body">
                     <p class="mb-1">
@@ -775,7 +775,7 @@ $systemInfo = $systemInfo ?? [
         <div class="col-md-4">
             <div class="card system-card">
                 <div class="card-header">
-                    <h6 class="mb-0"><i class="bi bi-info-circle"></i> ChileMon</h6>
+                    <h2 class="h6 mb-0"><i class="bi bi-info-circle"></i> ChileMon</h2>
                 </div>
                 <div class="card-body">
                     <p class="mb-1">
@@ -1102,6 +1102,34 @@ $systemInfo = $systemInfo ?? [
     var regMarker = null;
     var regMapInitialized = false;
 
+    // Leaflet is only used by this map (whose tiles need internet anyway),
+    // so it loads on the first open instead of on every dashboard visit.
+    var leafletReady = null;
+    function loadLeaflet() {
+        if (window.L) return Promise.resolve();
+        if (leafletReady) return leafletReady;
+        leafletReady = new Promise(function (resolve, reject) {
+            var css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+            css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+            css.crossOrigin = 'anonymous';
+            document.head.appendChild(css);
+
+            var js = document.createElement('script');
+            js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+            js.crossOrigin = 'anonymous';
+            var fail = function (reason) { leafletReady = null; reject(new Error(reason)); };
+            // A stalled request (no internet, blocked DNS) must still reach the fallback.
+            var timer = setTimeout(function () { fail('Leaflet load timed out'); }, 15000);
+            js.onload = function () { clearTimeout(timer); resolve(); };
+            js.onerror = function () { clearTimeout(timer); fail('Leaflet failed to load'); };
+            document.head.appendChild(js);
+        });
+        return leafletReady;
+    }
+
     function initRegMap() {
         if (regMapInitialized) return;
         var mapEl = document.getElementById('regMap');
@@ -1220,7 +1248,18 @@ $systemInfo = $systemInfo ?? [
 
     // Init map when modal is fully shown
     modalEl.addEventListener('shown.bs.modal', function () {
-        initRegMap();
+        var mapEl = document.getElementById('regMap');
+        // Only a failed Leaflet load shows the offline hint; errors inside
+        // initRegMap are not network problems and must surface normally.
+        loadLeaflet().then(function () {
+            if (mapEl && !regMapInitialized) mapEl.textContent = '';
+            initRegMap();
+        }, function (err) {
+            console.warn('[regMap]', err.message);
+            if (mapEl && !regMapInitialized) {
+                mapEl.textContent = 'Mapa no disponible sin conexión a internet. Puedes ingresar latitud y longitud manualmente.';
+            }
+        });
     });
 
     // Update marker when user types coordinates

@@ -226,7 +226,7 @@
             border-radius: 8px;
             padding: 15px;
             margin-bottom: 20px;
-            border-left: 4px solid var(--asl-green);
+            border: 1px solid var(--bs-border-color-translucent);
         }
 
          /* Accesos Rapidos */
@@ -235,7 +235,7 @@
             border-radius: 8px;
             padding: 15px;
             margin-bottom: 20px;
-            border-left: 4px solid var(--asl-skyblue);
+            border: 1px solid var(--bs-border-color-translucent);
         }
 
         .btn-outline-custom {
@@ -455,12 +455,12 @@
     border-radius: 24px;
     box-shadow: 0 35px 85px rgba(0, 0, 0, 0.65);
     overflow: hidden;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .modal.fade .modal-dialog {
     transform: scale(0.92);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .modal.show .modal-dialog {
@@ -715,13 +715,13 @@ body.has-relative-header {
 }
 
 .supermon-table td small {
-    font-size: 0.64rem !important;
+    font-size: 0.75rem !important;
     line-height: 1 !important;
     display: inline;
 }
 
 .supermon-table .badge {
-    font-size: 0.62rem !important;
+    font-size: 0.72rem !important;
     padding: 0.14rem 0.30rem !important;
     line-height: 1 !important;
     border-radius: 0.28rem;
@@ -739,7 +739,7 @@ body.has-relative-header {
 .supermon-table .btn-group-sm > .btn,
 .supermon-table .btn-group .btn {
     padding: 0.12rem 0.28rem !important;
-    font-size: 0.66rem !important;
+    font-size: 0.75rem !important;
     line-height: 1 !important;
     min-height: unset !important;
 }
@@ -778,13 +778,7 @@ body.has-relative-header {
     animation: chilemonRowFlash 2.2s ease-out 1;
 }
 
-.supermon-table tr.node-row-direct td:first-child {
-    border-left: 3px solid rgba(40, 167, 69, 0.85);
-}
 
-.supermon-table tr.node-row-visible td:first-child {
-    border-left: 3px solid rgba(13, 202, 240, 0.85);
-}
 
 .supermon-table tr.node-row-active td {
     transition: background-color 0.25s ease;
@@ -932,7 +926,7 @@ body.has-relative-header {
 
 /* Status text */
 .ptt-status-text {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.85);
     white-space: nowrap;
     letter-spacing: 0.3px;
@@ -1040,11 +1034,11 @@ body.has-relative-header {
 
 /* PTT label text below button */
 .ptt-label {
-    font-size: 0.6rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.78);
     transition: color 0.2s ease;
 }
 
@@ -1070,7 +1064,7 @@ body.has-relative-header {
     }
 
     .ptt-status-text {
-        font-size: 0.65rem;
+        font-size: 0.75rem;
     }
 }
 
@@ -1102,7 +1096,7 @@ body.has-relative-header {
     align-items: center;
     gap: 8px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1140,7 +1134,7 @@ body.has-relative-header {
 .audio-visualizer-state {
     min-width: 66px;
     text-align: right;
-    color: #647681;
+    color: #8b9aa5;
 }
 
 .audio-visualizer-state[data-state="noise"] { color: #cbb173; }
@@ -1173,8 +1167,8 @@ body.has-relative-header {
 .audio-visualizer-footer {
     justify-content: space-between;
     padding: 2px 10px 5px;
-    font-size: 8px;
-    color: #5d7180;
+    font-size: 11px;
+    color: #8b9aa5;
 }
 
 .audio-visualizer-legend {
@@ -1235,12 +1229,12 @@ body.has-relative-header {
 
     .audio-visualizer-header {
         padding: 3px 8px 2px;
-        font-size: 8px;
+        font-size: 11px;
     }
 
     .audio-visualizer-footer {
         padding: 1px 8px 3px;
-        font-size: 7px;
+        font-size: 11px;
     }
 
     .audio-visualizer-screen {
@@ -1341,3 +1335,129 @@ body.has-relative-header {
     max-height: 200px;
     overflow-y: auto;
 }
+/* Keyboard focus: one ring for every control, both themes (WCAG 2.4.7). */
+:root {
+    --cm-focus-ring: #0a58ca;
+}
+
+[data-bs-theme="dark"] {
+    --cm-focus-ring: #8ab4ff;
+}
+
+/* :root raises specificity to match Bootstrap's `.btn:focus-visible { outline: 0 }`;
+   this file loads later, so the ring wins on buttons too. */
+:root :focus-visible {
+    outline: 3px solid var(--cm-focus-ring);
+    outline-offset: 2px;
+}
+
+/* The header is navy in every theme: a light ring stays visible there. */
+.supermon-header {
+    --cm-focus-ring: #ffffff;
+}
+
+/* Contrast (WCAG 1.4.3): semantic colors used as text take Bootstrap's
+   per-theme emphasis tokens; borders and fills keep the original hue. */
+.btn-outline-primary { --bs-btn-color: var(--bs-primary-text-emphasis); }
+.btn-outline-info { --bs-btn-color: var(--bs-info-text-emphasis); }
+.btn-outline-warning { --bs-btn-color: var(--bs-warning-text-emphasis); }
+.btn-outline-success { --bs-btn-color: var(--bs-success-text-emphasis); }
+.btn-outline-secondary { --bs-btn-color: var(--bs-secondary-text-emphasis); }
+.btn-outline-danger { --bs-btn-color: var(--bs-danger-text-emphasis); }
+.text-info { color: var(--bs-info-text-emphasis) !important; }
+
+/* Bootstrap badges default to white text, unreadable on yellow and cyan. */
+.badge.bg-warning,
+.badge.bg-info { --bs-badge-color: #000; }
+
+:root { --asl-lime-text: #4d7a15; }
+[data-bs-theme="dark"] { --asl-lime-text: var(--asl-lime); }
+.btn-outline-custom { color: var(--asl-lime-text); }
+
+.btn-connect { background: var(--asl-green-dark); }
+.btn-connect:hover { background: #1c7430; }
+
+.badge-activity-idle { color: var(--bs-secondary-text-emphasis) !important; }
+
+/* Large temperature readout: amber that keeps 3:1 on light cards. */
+:root { --cm-temp-medium-text: #997404; }
+[data-bs-theme="dark"] { --cm-temp-medium-text: var(--asl-yellow); }
+.temp-display.temp-medium { color: var(--cm-temp-medium-text); }
+
+/* Header readouts and actions sit on the dark navy gradient in every theme,
+   so they keep the light tints instead of the light-theme emphasis tokens. */
+.quick-info-item .temp-low { color: #6ee7a0; }
+.supermon-header .btn-outline-info { --bs-btn-color: #6edff6; }
+.supermon-header .btn-outline-warning { --bs-btn-color: #ffda6a; }
+.supermon-header .btn-outline-danger { --bs-btn-color: #ea868f; }
+.supermon-header .btn-outline-primary { --bs-btn-color: #6ea8fe; }
+
+/* PTT dock: a persistent control bar on the bottom edge. As a floating card
+   it covered right-aligned content (node filter, table actions, "Conectar"
+   on mobile); the page reserves the bar's height so nothing sits beneath it. */
+:root { --cm-ptt-dock-height: 72px; }
+body:has(#ptt-widget) { padding-bottom: calc(var(--cm-ptt-dock-height) + 1rem); }
+
+.ptt-widget {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: var(--cm-ptt-dock-height);
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ptt-widget .ptt-header { width: auto; margin-bottom: 0; }
+.ptt-widget .ptt-volume-bar { width: 120px; }
+.ptt-widget .ptt-connect-btn { width: auto; margin-bottom: 0; }
+
+@media (max-width: 576px) {
+    .ptt-widget { bottom: 0; right: 0; gap: 8px; padding: 8px 10px; }
+    .ptt-widget .ptt-volume-bar { width: 56px; }
+}
+
+/* Reduced motion: infinite scaling pulses stop; the state stays readable
+   through color (RX/TX badges, PTT status, update button), and the PTT
+   transmit glow becomes static. One-shot row tints are color-only and
+   remain as change feedback. */
+@media (prefers-reduced-motion: reduce) {
+    .pulse,
+    .badge-activity-rx,
+    .badge-activity-tx,
+    .ptt-status-connecting,
+    .ptt-status-transmitting,
+    .btn-update-available {
+        animation: none;
+    }
+
+    .ptt-button.ptt-active {
+        animation: none;
+        box-shadow: 0 0 26px rgba(220, 53, 69, 0.7);
+    }
+
+    .modal.fade .modal-dialog,
+    .modal-content {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Section accents live on the heading icon instead of a side stripe. */
+.control-panel h2 .bi { color: var(--asl-green); }
+.acceso-rapido h2 .bi { color: var(--asl-skyblue); }
+
+/* System info: the four readouts sit directly in their section card. */
+.system-stat .card-body { padding: 0.5rem 0.25rem; }
+
+/* Polish: readable RX badge (white on #28a745 was 3.1:1), code color that
+   clears 4.5:1 on light surfaces, and selection in the brand blue. */
+.badge-activity-rx { background-color: var(--asl-green-dark) !important; }
+[data-bs-theme="light"] { --bs-code-color: #c2185b; }
+
+::selection { background-color: rgba(0, 57, 166, 0.28); }
+[data-bs-theme="dark"] ::selection { background-color: rgba(138, 180, 255, 0.35); }
